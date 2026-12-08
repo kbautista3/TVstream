@@ -1,7 +1,8 @@
 'use strict';
-// 采集后的验证：候选(candidates.json,可选) + 现有清单 -> 预筛 -> 真浏览器实测 -> 写 verified.json + 合并 parse_apis.json
-// 用法: node tools/verify-parses.js [样本URL]
-// 环境: CHROME_PATH 指定浏览器；MAX_CANDIDATES 限制预筛后进入浏览器测试的数量(default 60)
+// 采集后的验证：候选(candidates.json) + 现有清单 -> 预筛 -> 真实浏览器在【多平台真实样本】上实测
+// 样本来自 data/test_urls.json（腾讯/爱奇艺/优酷/芒果/B站 各一条真实播放链接）
+// 用法: node tools/verify-parses.js
+// 环境: CHROME_PATH；MAX_CANDIDATES 进入浏览器测试的候选数(default 30)
 const fs = require('fs');
 const path = require('path');
 let chromium;
@@ -11,10 +12,13 @@ const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'parse_apis.json');
 const CAND = path.join(ROOT, 'data', 'candidates.json');
 const VERIFIED = path.join(ROOT, 'data', 'verified.json');
-const OFFICIAL = process.argv[2] || 'https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html';
-const MAX_TEST = Number(process.env.MAX_CANDIDATES || 60);
-const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92']; // 已确认可用，强制保留
+const TESTURLS = path.join(ROOT, 'data', 'test_urls.json');
+const MAX_TEST = Number(process.env.MAX_CANDIDATES || 30);
+const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92'];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
+
+let SAMPLES = [{ platform: 'tencent', url: 'https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html' }];
+try { const t = JSON.parse(fs.readFileSync(TESTURLS, 'utf8')); if (t.urls && t.urls.length) SAMPLES = t.urls; } catch (e) { }
 
 function build(tpl, raw) { const e = encodeURIComponent(raw); if (tpl.includes('{url}')) return tpl.replace('{url}', e); if (tpl.endsWith('=')) return tpl + e; if (tpl.includes('url=')) return tpl + e; return tpl + '?url=' + e; }
 const PARKED = /(for sale|has expired|domain may be|buy this domain|this domain|域名.*(出售|转让|过期)|网站.*(出售|转让)|配资|官网首页)/i;
@@ -23,7 +27,7 @@ const GAMB = /(澳门|博彩|娱乐场|注册送|棋牌|彩票|尊龙|太阳城|
 async function prefilter(url) {
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
   try {
-    const r = await fetch(build(url, OFFICIAL), { headers: { 'User-Agent': UA }, redirect: 'follow', signal: ctrl.signal });
+    const r = await fetch(build(url, SAMPLES[0].url), { headers: { 'User-Agent': UA }, redirect: 'follow', signal: ctrl.signal });
     if (!r.ok) return false;
     const body = await r.text();
     if (body.length < 500) return false;
@@ -50,53 +54,53 @@ async function testOne(ctx, target, depth) {
   const base = (JSON.parse(fs.readFileSync(DATA, 'utf8')).parseApis) || [];
   let cands = [];
   try { cands = (JSON.parse(fs.readFileSync(CAND, 'utf8')).candidates) || []; } catch (e) { }
-  // 合并去重
   const map = new Map();
   base.forEach(a => { if (/^https?:/.test(a.url || '')) map.set(a.url, { name: a.name || 'base', url: a.url }); });
   cands.forEach(c => { if (/^https?:/.test(c.url || '') && !map.has(c.url)) map.set(c.url, { name: c.name || 'cand', url: c.url }); });
   const all = [...map.values()];
-  console.log('候选总数(含现有):', all.length, '| 预筛中...');
+  console.log('样本平台:', SAMPLES.map(s => s.platform).join(','), '| 候选总数:', all.length, '| 预筛中...');
 
-  // 预筛（并发 24）
   const survivors = []; let i = 0; const PC = 24;
-  await Promise.all(Array.from({ length: PC }, async () => {
-    while (i < all.length) { const it = all[i++]; if (await prefilter(it.url)) survivors.push(it); }
-  }));
-  // 现有已验证的（lxyy/aibox/45）即使预筛没过也保留测试
+  await Promise.all(Array.from({ length: PC }, async () => { while (i < all.length) { const it = all[i++]; if (await prefilter(it.url)) survivors.push(it); } }));
   base.filter(a => a.verified).forEach(a => { if (!survivors.find(s => s.url === a.url)) survivors.unshift({ name: a.name, url: a.url }); });
   const testList = survivors.slice(0, MAX_TEST);
-  console.log('预筛通过:', survivors.length, '| 进入浏览器实测:', testList.length);
+  console.log('预筛通过:', survivors.length, '| 进入浏览器测试:', testList.length, '(每源跑', SAMPLES.length, '个样本)');
 
   const launchOpts = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--mute-audio'] };
   if (process.env.CHROME_PATH) launchOpts.executablePath = process.env.CHROME_PATH;
   else if (process.platform === 'win32') { const p = 'C:/Users/Harley/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'; if (fs.existsSync(p)) launchOpts.executablePath = p; }
   const browser = await chromium.launch(launchOpts);
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 640 } });
-  const verifiedUrls = new Set();
+
+  const info = new Map(); // url -> {playing, playsOn[]}
   let idx = 0; const CONC = 3;
   async function worker() {
     while (idx < testList.length) {
       const it = testList[idx++];
-      const r = await testOne(ctx, build(it.url, OFFICIAL), 1);
-      if (r.playing || KNOWN_GOOD.some(k => it.url.includes(k))) { verifiedUrls.add(it.url); }
-      console.log((r.playing ? 'PLAY ' : 'no   ') + String(it.name).slice(0, 18).padEnd(18) + (r.videos[0] ? 'rs=' + r.videos[0].rs + ' dur=' + Math.round(r.videos[0].dur) : ''));
+      const playsOn = [];
+      for (const s of SAMPLES) {
+        const r = await testOne(ctx, build(it.url, s.url), 1);
+        if (r.playing) playsOn.push(s.platform);
+      }
+      const v = playsOn.length > 0 || KNOWN_GOOD.some(k => it.url.includes(k));
+      info.set(it.url, { playing: v, playsOn });
+      console.log((v ? 'OK   ' : 'no   ') + String(it.name).slice(0, 16).padEnd(16) + '[' + playsOn.join(',') + ']');
     }
   }
   await Promise.all(Array.from({ length: CONC }, worker));
   await browser.close();
 
-  // 合并结果：现有 base 更新 verified；新验证通过的追加
   const out = base.map(a => ({ ...a }));
   const byUrl = new Map(out.map(a => [a.url, a]));
   for (const it of testList) {
-    const v = verifiedUrls.has(it.url);
-    if (byUrl.has(it.url)) { byUrl.get(it.url).verified = v; byUrl.get(it.url).lastCheck = Date.now(); }
-    else if (v) out.push({ id: 'auto_' + Math.random().toString(36).slice(2, 8), name: it.name, type: 'iframe', url: it.url, enabled: true, verified: true, platforms: [], lastCheck: Date.now() });
+    const inf = info.get(it.url) || { playing: false, playsOn: [] };
+    if (byUrl.has(it.url)) { byUrl.get(it.url).verified = inf.playing; byUrl.get(it.url).playsOn = inf.playsOn; byUrl.get(it.url).lastCheck = Date.now(); }
+    else if (inf.playing) out.push({ id: 'auto_' + Math.random().toString(36).slice(2, 8), name: it.name, type: 'iframe', url: it.url, enabled: true, verified: true, playsOn: inf.playsOn, platforms: [], lastCheck: Date.now() });
   }
   out.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
   out.forEach((a, k) => { a.priority = k + 1; });
   fs.writeFileSync(DATA, JSON.stringify({ parseApis: out }, null, 2));
-  const results = out.filter(a => a.verified).map(a => ({ name: a.name, type: a.type, url: a.url, verified: true }));
-  fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), sample: OFFICIAL, count: results.length, results }, null, 2));
-  console.log(JSON.stringify({ ok: true, verified: results.length, total: out.length, sample: OFFICIAL }));
+  const results = out.filter(a => a.verified).map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [] }));
+  fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, results }, null, 2));
+  console.log(JSON.stringify({ ok: true, verified: results.length, total: out.length, platforms: SAMPLES.map(s => s.platform) }));
 })();

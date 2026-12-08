@@ -28,7 +28,7 @@ jobs:
         run: node tools/collect-parses.js
       - name: Verify (prefilter + real browser)
         env:
-          MAX_CANDIDATES: '80'
+          MAX_CANDIDATES: '30'
         run: node tools/verify-parses.js
       - name: Commit results
         run: |
