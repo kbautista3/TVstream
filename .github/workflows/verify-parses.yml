@@ -28,7 +28,6 @@ jobs:
         run: node tools/collect-parses.js
       - name: Verify (prefilter + real browser)
         env:
-          PLAYWRIGHT_BROWSERS_PATH: '0'
           MAX_CANDIDATES: '80'
         run: node tools/verify-parses.js
       - name: Commit results
