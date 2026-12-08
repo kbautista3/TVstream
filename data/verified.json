@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-08T06:44:55.647Z",
+  "updatedAt": "2026-12-08T07:20:39.052Z",
   "sample": "https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html",
-  "count": 3,
+  "count": 4,
   "results": [
     {
       "name": "lxyy解析",
@@ -19,6 +19,12 @@
       "name": "45.207.198.92",
       "type": "iframe",
       "url": "http://45.207.198.92:8899/?url={url}",
+      "verified": true
+    },
+    {
+      "name": "web",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz/?url={url}",
       "verified": true
     }
   ]
