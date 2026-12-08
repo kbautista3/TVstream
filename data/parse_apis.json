@@ -11,8 +11,11 @@
       "health": "ok",
       "verified": true,
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": "实测可播 2026/12/8 11:09:03"
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "实测可播 2026/12/8 11:09:03",
+      "playsOn": [
+        "bilibili"
+      ]
     },
     {
       "id": "ifr_aibox",
@@ -25,8 +28,15 @@
       "health": "ok",
       "verified": true,
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": "实测可播 2026/12/8 11:09:03"
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "实测可播 2026/12/8 11:09:03",
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "youku",
+        "mgtv",
+        "bilibili"
+      ]
     },
     {
       "id": "ifr_8899",
@@ -39,8 +49,13 @@
       "verified": true,
       "health": "ok",
       "hasPlayer": true,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": "实测可播 2026/12/8 11:09:43"
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "实测可播 2026/12/8 11:09:43",
+      "playsOn": [
+        "tencent",
+        "youku",
+        "mgtv"
+      ]
     },
     {
       "id": "auto_e35byb",
@@ -50,8 +65,14 @@
       "enabled": true,
       "verified": true,
       "platforms": [],
-      "lastCheck": 1796714439052,
-      "priority": 4
+      "lastCheck": 1796715361412,
+      "priority": 4,
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "youku",
+        "mgtv"
+      ]
     },
     {
       "id": "ifr_789",
@@ -64,8 +85,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_bd",
@@ -78,8 +100,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_xiami",
@@ -92,8 +115,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_playm3u8",
@@ -106,8 +130,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_pangu",
@@ -120,8 +145,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_m3u8tv",
@@ -134,8 +160,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_jiexila",
@@ -148,8 +175,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_8090g",
@@ -162,8 +190,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_yparse",
@@ -176,8 +205,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "ifr_jiasu7",
@@ -190,8 +220,9 @@
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796714439052,
-      "verifiedTitle": ""
+      "lastCheck": 1796715361412,
+      "verifiedTitle": "",
+      "playsOn": []
     },
     {
       "id": "json_liangliang",
