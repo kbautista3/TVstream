@@ -1,0 +1,11 @@
+{
+  "updatedAt": "2026-12-08",
+  "note": "真实播放链接样本（每平台一条），用于验证解析源可用性",
+  "urls": [
+    { "platform": "tencent", "url": "https://v.qq.com/x/cover/mzc00200320xf0c/k41035e2y07.html" },
+    { "platform": "iqiyi", "url": "https://www.iqiyi.com/v_1fl5vbynu54.html" },
+    { "platform": "youku", "url": "https://v.youku.com/v_show/id_XNjU4NDQ4ODU2OA==.html" },
+    { "platform": "mgtv", "url": "https://www.mgtv.com/b/895919/24823980.html" },
+    { "platform": "bilibili", "url": "https://www.bilibili.com/video/BV1ZJjN6QEkd/" }
+  ]
+}

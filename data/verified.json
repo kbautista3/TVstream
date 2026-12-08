@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-12-08T06:44:55.647Z",
+  "sample": "https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html",
+  "count": 3,
+  "results": [
+    {
+      "name": "lxyy解析",
+      "type": "iframe",
+      "url": "https://jx.lxyy.club/index.php?url={url}",
+      "verified": true
+    },
+    {
+      "name": "aibox解析",
+      "type": "iframe",
+      "url": "https://aibox.eu.org/?url={url}",
+      "verified": true
+    },
+    {
+      "name": "45.207.198.92",
+      "type": "iframe",
+      "url": "http://45.207.198.92:8899/?url={url}",
+      "verified": true
+    }
+  ]
+}

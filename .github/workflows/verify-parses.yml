@@ -1,0 +1,39 @@
+name: Collect & Verify parse interfaces
+
+# 每天在 GitHub 云端：从互联网采集解析接口 -> 真浏览器验证 -> 提交结果；
+# 本地只需「从 GitHub 同步结果」，不用本机跑浏览器。
+on:
+  schedule:
+    - cron: '0 20 * * *'   # 每天 UTC 20:00 = 北京时间 04:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install deps
+        run: |
+          npm install --no-audit --no-fund || true
+          npm install playwright --no-audit --no-fund
+      - name: Install Chromium (playwright)
+        run: npx playwright install --with-deps chromium
+      - name: Collect candidates from internet
+        run: node tools/collect-parses.js
+      - name: Verify (prefilter + real browser)
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: '0'
+          MAX_CANDIDATES: '80'
+        run: node tools/verify-parses.js
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/parse_apis.json data/verified.json data/candidates.json
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "chore: collect & verify parse interfaces [skip ci]"; git push; fi

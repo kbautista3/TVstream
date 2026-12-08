@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TVStreamWeb · VIP 视频解析聚合</title>
+  <link rel="stylesheet" href="/style.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📺 TVStreamWeb</div>
+    <div class="searchwrap">
+      <input id="kw" placeholder="搜索影视 / 综艺 / 动漫…（从官网搜）" autocomplete="off" />
+      <button id="btnSearch">搜索</button>
+    </div>
+    <button id="btnSettings" class="ghost">设置 / 解析接口</button>
+  </header>
+
+  <main>
+    <div class="searchmode">
+      <span class="seg-label">搜索源：</span>
+      <span class="pbtn active">官网（腾讯 / 优酷 / 爱奇艺 / B站 / 芒果）</span>
+      <span class="hint" id="modeHint">只从官网搜索：选平台或「自动识别」，点结果直接解析播放（合集会先列选集）</span>
+    </div>
+    <!-- 平台选择 -->
+    <section class="panel">
+      <div class="platbar" id="platbar">
+        <button class="plat active" data-plat="auto">自动识别</button>
+        <button class="plat" data-plat="iqiyi">爱奇艺</button>
+        <button class="plat" data-plat="tencent">腾讯视频</button>
+        <button class="plat" data-plat="youku">优酷</button>
+        <button class="plat" data-plat="mgtv">芒果TV</button>
+        <button class="plat" data-plat="bilibili">B站</button>
+        <span class="badge" id="platBadge"></span>
+      </div>
+      <div class="hint">选平台或「自动识别」→ 在上面搜索框搜片名 → 点结果直接播放；剧集/综艺会先出选集。</div>
+    </section>
+
+    <div id="officialBar" class="officialbar hidden"></div>
+
+    <div id="status" class="status"></div>
+    <div id="results" class="grid"></div>
+    <div id="episodes" class="episodes"></div>
+  </main>
+
+  <!-- 播放器 -->
+  <div id="playerModal" class="modal">
+    <div class="modal-content player">
+      <div class="modal-head"><span id="playerTitle">播放</span><button id="closePlayer" class="ghost">关闭</button></div>
+      <video id="video" controls autoplay playsinline></video>
+      <iframe id="piframe" class="piframe hidden" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture"></iframe>
+      <div id="parseSrcBar" class="parsebar hidden"></div>
+      <div class="row spacebe" style="margin-top:8px;">
+        <span id="playerApi" class="hint"></span>
+        <div class="row">
+          <button id="btnCopyDirect" class="ghost">复制直链</button>
+          <button id="btnRetry" class="ghost">换下一个解析接口重试</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置 -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-head"><span>设置</span><button id="closeSettings" class="ghost">关闭</button></div>
+      <div class="tabs">
+        <button class="tab active" data-tab="interfaces">解析接口</button>
+        <button class="tab" data-tab="updater">自动更新 / 定时</button>
+        <button class="tab" data-tab="sources">数据源</button>
+      </div>
+
+      <!-- 解析接口清单 -->
+      <div class="tabpane" data-pane="interfaces">
+        <div class="hint">按优先级从上到下尝试；失败自动切换下一个。<span id="apiSummary"></span></div>
+        <div id="apiTable" class="api-table"></div>
+        <div class="row" style="margin-top:10px;">
+          <button id="btnDeepCheck">深度实测（真实浏览器·判能否出画面）</button>
+          <button id="btnCheckParses" class="ghost">快速判活</button>
+          <button id="btnSaveApisJson" class="ghost">手动编辑 JSON</button>
+        </div>
+        <textarea id="apisText" rows="10" class="hidden" style="margin-top:10px;"></textarea>
+        <button id="btnSaveApis" class="ghost hidden" style="margin-top:8px;">保存 JSON</button>
+
+        <label>快速添加一个解析接口（找到有效的解析站后填这里，url 用 {url} 占位）</label>
+        <div class="addapi">
+          <input id="newApiName" placeholder="接口名，如 我的解析" />
+          <input id="newApiUrl" placeholder="https://解析站/?url={url}" />
+          <select id="newApiType"><option value="iframe">iframe（网页播放型）</option><option value="json">json（返回直链型）</option></select>
+          <button id="btnAddApi">添加</button>
+        </div>
+
+        <label>从 GitHub 同步解析源（填仓库地址即可：GitHub Actions 每天云端测试，本地自动拉取结果与完整源清单）</label>
+        <div class="addapi">
+          <input id="ghSyncUrl" placeholder="https://github.com/你的名/仓库 或 .../data/verified.json" />
+          <button id="btnGhSync">立即同步</button>
+          <button id="btnGhSave" class="ghost">保存地址</button>
+        </div>
+        <div id="ghSyncStatus" class="hint">保存后：启动时 + 每 12 小时自动同步一次（仓库需公开）</div>
+      </div>
+
+      <!-- 自动更新 / 定时 -->
+      <div class="tabpane hidden" data-pane="updater">
+        <div class="schedbox">
+          <label class="inline"><input type="checkbox" id="schedEnabled" /> 开启每日自动抓取 + 测试 + 更新</label>
+          <div class="row" style="margin-top:8px;">
+            <span class="hint">每天</span>
+            <input id="schedHour" type="number" min="0" max="23" style="width:80px;" />
+            <span class="hint">时</span>
+            <input id="schedMin" type="number" min="0" max="59" style="width:80px;" />
+            <span class="hint">分 自动运行</span>
+            <button id="btnSaveSched">保存定时</button>
+            <button id="btnRunNow" class="ghost">立即运行一次</button>
+          </div>
+          <div id="schedStatus" class="hint"></div>
+        </div>
+
+        <label>测试样本 URL（按平台分组；解析接口用它验证是否可用）。留空用默认腾讯样本。</label>
+        <div class="samples">
+          <div class="row"><span class="pl">腾讯</span><input id="sample_tencent" placeholder="https://v.qq.com/x/cover/xxx.html" /></div>
+          <div class="row"><span class="pl">爱奇艺</span><input id="sample_iqiyi" placeholder="https://www.iqiyi.com/v_xxx.html" /></div>
+          <div class="row"><span class="pl">优酷</span><input id="sample_youku" placeholder="https://v.youku.com/v_show/xxx.html" /></div>
+          <div class="row"><span class="pl">芒果</span><input id="sample_mgtv" placeholder="https://www.mgtv.com/b/xxx/xxx.html" /></div>
+          <div class="row"><span class="pl">B站</span><input id="sample_bilibili" placeholder="https://www.bilibili.com/video/BVxxx" /></div>
+        </div>
+
+        <label>抓取源（每行一个 URL，兼容 TVBox / CatVod 配置里的 parses / JSON / 文本）</label>
+        <textarea id="apiSourcesText" rows="4"></textarea>
+        <div class="row" style="margin-top:10px;">
+          <button id="btnSaveUpdater">保存样本与抓取源</button>
+        </div>
+        <div id="updateStatus" class="hint"></div>
+      </div>
+
+      <!-- 数据源 -->
+      <div class="tabpane hidden" data-pane="sources">
+        <div class="hint">聚合搜索源 JSON 数组（结构与 Android 版一致）。默认示例源停用，请替换成你有搜索页的站点。</div>
+        <textarea id="sourcesText" rows="16"></textarea>
+        <button id="btnSaveSources">保存数据源</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/hls.min.js?v=3"></script>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

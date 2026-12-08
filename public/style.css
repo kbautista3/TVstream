@@ -1,0 +1,98 @@
+:root{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e232c; --line:#2a3140;
+  --text:#e8ecf3; --muted:#8a93a5; --accent:#ffd54f; --accent2:#4f8cff;
+  --good:#33d17a; --bad:#ff5c6c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Microsoft YaHei,Roboto,sans-serif}
+button{cursor:pointer;border:0;border-radius:8px;background:var(--accent);color:#1a1a1a;font-size:14px;padding:9px 16px;font-weight:600}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:500}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:10px 12px;font-size:14px;font-family:inherit}
+textarea{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.5;resize:vertical}
+label{display:block;margin:12px 0 6px;color:var(--muted);font-size:13px}
+label.inline{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;cursor:pointer}
+label.inline input{width:auto}
+.hint{color:var(--muted);font-size:12.5px;margin:6px 0}
+.hint code{background:var(--panel2);padding:1px 5px;border-radius:4px;color:#cfd6e3}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row > input{flex:1}
+.row.spacebe{justify-content:space-between}
+.hidden{display:none !important}
+
+.topbar{display:flex;align-items:center;gap:18px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,17,21,.92);backdrop-filter:blur(6px);z-index:10}
+.brand{font-weight:800;font-size:18px;white-space:nowrap}
+.searchwrap{display:flex;gap:10px;flex:1;max-width:640px}
+.searchwrap input{flex:1}
+
+main{max-width:1180px;margin:0 auto;padding:20px 22px 60px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.status{color:var(--accent);min-height:20px;font-size:13px;margin:6px 0 14px}
+
+/* 平台条 */
+.platbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.plat{background:var(--panel2);border:1px solid var(--line);color:var(--text);font-weight:600;padding:7px 14px;border-radius:999px;font-size:13px}
+.plat.active{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+.badge{font-size:12.5px;color:var(--accent);margin-left:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.15s;cursor:pointer}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card .cover{width:100%;aspect-ratio:2/3;object-fit:cover;background:#222}
+.card .meta{padding:8px 10px}
+.card .title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .sub{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.episodes{margin-top:20px}
+.eps-head{font-size:16px;font-weight:700;margin-bottom:10px}
+.eps{display:flex;flex-wrap:wrap;gap:8px}
+.ep{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer}
+.ep:hover{border-color:var(--accent);color:var(--accent)}
+
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:var(--panel);border:1px solid var(--line);border-radius:14px;width:min(880px,96vw);max-height:92vh;overflow:auto;padding:18px 20px}
+.modal-content.player{width:min(1080px,98vw)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:700;margin-bottom:12px}
+video{width:100%;max-height:64vh;background:#000;border-radius:10px}
+
+.tabs{display:flex;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{background:transparent;color:var(--muted);border:0;font-weight:600}
+.tab.active{color:var(--accent)}
+.tabpane.hidden{display:none}
+
+/* 解析接口表格 */
+.api-table{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:8px}
+.api-row{display:grid;grid-template-columns:26px 1.4fr .7fr .9fr .7fr 26px 74px auto;gap:8px;align-items:center;font-size:12.5px;padding:6px 8px;border-radius:8px;background:var(--panel2)}
+.api-row .pri{color:var(--muted);text-align:center}
+.api-row .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.api-row .tp,.api-row .pf,.api-row .lat{color:var(--muted)}
+.api-row .ok.good{color:var(--good)}
+.api-row .ok.bad{color:var(--bad)}
+.api-row .sw{display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--muted);font-size:12px;white-space:nowrap}
+.api-row .sw input{width:auto}
+.api-row .ops{display:flex;gap:4px;justify-content:flex-end}
+button.mini{padding:3px 8px;font-size:12px;border-radius:6px}
+
+/* 定时 / 样本 */
+.schedbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:6px}
+.samples{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.samples .row{gap:8px}
+.samples .pl{width:52px;color:var(--muted);font-size:13px;flex-shrink:0}
+.samples input{flex:1}
+
+/* iframe 解析通道 + 线路切换 */
+.piframe{width:100%;height:64vh;border:0;border-radius:10px;background:#000}
+.parsebar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:12.5px;padding:6px 12px;border-radius:8px;font-weight:600;text-decoration:none;cursor:pointer}
+.pbtn.active{background:var(--accent);color:#1a1a1a;border-color:var(--accent)}
+.pbtn.next{background:var(--accent);color:#1a1a1a;border-color:var(--accent);font-weight:700}
+.lines{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.officialbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.officialbar.hidden{display:none}
+.officialbar .offlabel{color:var(--muted);font-size:12.5px;margin-right:4px}
+.addapi{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.addapi input{flex:1;min-width:160px}
+.addapi select{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;font-size:13px}
+.searchmode{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.searchmode .seg-label{color:var(--muted);font-size:13px}

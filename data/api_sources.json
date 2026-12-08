@@ -1,0 +1,15 @@
+{
+  "sources": [
+    "https://cdn.jsdelivr.net/gh/liu673cn/box@main/m.json",
+    "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao@master/js.json",
+    "https://ghproxy.net/https://raw.githubusercontent.com/liu673cn/box/main/m.json"
+  ],
+  "samples": {
+    "tencent": "https://v.qq.com/x/cover/mzc00200320xf0c/k41035e2y07.html",
+    "iqiyi": "https://www.iqiyi.com/v_1fl5vbynu54.html?qyTrace=obP4cksAmzxHfOR6",
+    "youku": "https://v.youku.com/v_show/id_XNjU4NDQ4ODU2OA==.html?spm=a2hkl.14919748_WEBMOVIE_JINGXUAN.drawer1.d_zj1_1&s=defb2de92bf046259ffb&scm=20140719.manual.54067.show_defb2de92bf046259ffb",
+    "mgtv": "https://www.mgtv.com/b/895919/24823980.html?fpa=1727&fpos&lastp=ch_movie&_source_=B",
+    "bilibili": "https://www.mgtv.com/b/895919/24823980.html?fpa=1727&fpos&lastp=ch_movie&_source_=B"
+  },
+  "sampleVideoUrl": "https://v.qq.com/x/cover/mzc00200320xf0c/k41035e2y07.html"
+}
