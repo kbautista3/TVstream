@@ -45,6 +45,15 @@ const CONFIG_LISTS = [
   'https://raw.githubusercontent.com/felixiao/TVBoxSource/main/tvbox%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB.txt'
 ];
 const MAX_CONFIGS = Number(process.env.MAX_CONFIGS || 150);
+const DISCOVERY_LIMIT = Number(process.env.DISCOVERY_LIMIT || 25);
+const GH_TOKEN = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
+const DISCOVERY_QUERIES = [
+  "tvbox in:name,description",
+  "tvbox config in:name,description",
+  "tvbox parses in:name,description",
+  "tvbox 接口 in:name,description",
+  "tvbox-api in:name,description"
+];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 function cleanJson(raw) {
@@ -101,12 +110,51 @@ function extractFromText(text) {
   return found;
 }
 async function get(url) {
-  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 20000);
+  const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 10000);
   try {
     const r = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: ctrl.signal });
     if (!r.ok) return '';
     return await r.text();
   } catch (e) { return ''; } finally { clearTimeout(t); }
+}
+
+async function ghJson(url) {
+  const headers = { "Accept": "application/vnd.github+json", "User-Agent": UA };
+  if (GH_TOKEN) headers["Authorization"] = "Bearer " + GH_TOKEN;
+  const r = await fetch(url, { headers });
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  return r.json();
+}
+
+// 每天用 GitHub Search 发现新出现的 TVBox/解析配置仓库
+async function discoverGithubCandidates(add) {
+  if (!GH_TOKEN) { console.log("GitHub 发现跳过：未配置 GITHUB_TOKEN"); return; }
+  const repos = new Map();
+  for (const q of DISCOVERY_QUERIES) {
+    try {
+      const j = await ghJson("https://api.github.com/search/repositories?q=" + encodeURIComponent(q) + "&sort=updated&order=desc&per_page=20");
+      for (const r of j.items || []) repos.set(r.full_name, r);
+    } catch (e) { console.log("GitHub 搜索跳过", q, e.message); }
+  }
+  const list = [...repos.values()].slice(0, DISCOVERY_LIMIT);
+  console.log("GitHub 发现仓库", repos.size, "个，检查前", list.length, "个");
+  let files = 0;
+  for (const repo of list) {
+    try {
+      const tree = await ghJson(`https://api.github.com/repos/${repo.full_name}/git/trees/${encodeURIComponent(repo.default_branch)}?recursive=1`);
+      const paths = (tree.tree || []).filter(x => x.type === "blob" && x.size < 2_000_000 &&
+        /(tvbox|parse|parses|config|接口|源|list|api).*\.(json|txt|ya?ml)$/i.test(x.path)).slice(0, 8);
+      for (const f of paths) {
+        const raw = `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/${f.path.split("/").map(encodeURIComponent).join("/")}`;
+        const text = await get(raw);
+        if (!text) continue;
+        const found = extractFromText(text);
+        found.forEach(x => add(x.name || repo.full_name, x.url));
+        files++;
+      }
+    } catch (e) { /* skip inaccessible repo */ }
+  }
+  console.log("GitHub 发现配置文件", files, "个");
 }
 
 async function collectConfigCandidates(add) {
@@ -145,6 +193,8 @@ async function collectConfigCandidates(add) {
     list.forEach(x => add(x.name, x.url));
     console.log('采集', src.split('/').slice(-2).join('/'), '候选+', list.length, '累计', map.size);
   }
+  // 每天发现新仓库（GitHub Search）
+  await discoverGithubCandidates(add);
   // 深入抓取 TVBox 配置清单里的 parses
   await collectConfigCandidates(add);
   // 保留现有清单里的已知可用
