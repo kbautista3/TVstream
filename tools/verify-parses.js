@@ -98,10 +98,12 @@ async function testOne(ctx, target, depth) {
     if (byUrl.has(it.url)) { byUrl.get(it.url).verified = inf.playing; byUrl.get(it.url).playsOn = inf.playsOn; byUrl.get(it.url).lastCheck = Date.now(); }
     else if (inf.playing) out.push({ id: 'auto_' + Math.random().toString(36).slice(2, 8), name: it.name, type: 'iframe', url: it.url, enabled: true, verified: true, playsOn: inf.playsOn, platforms: [], lastCheck: Date.now() });
   }
-  out.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
-  out.forEach((a, k) => { a.priority = k + 1; });
-  fs.writeFileSync(DATA, JSON.stringify({ parseApis: out }, null, 2));
-  const results = out.filter(a => a.verified).map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [] }));
+  // 只保留 verified 接口，不再把未验证/失效接口写回清单
+  const verifiedOnly = out.filter(a => a.verified).map(a => ({ ...a, enabled: true }));
+  verifiedOnly.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
+  verifiedOnly.forEach((a, k) => { a.priority = k + 1; });
+  fs.writeFileSync(DATA, JSON.stringify({ parseApis: verifiedOnly }, null, 2));
+  const results = verifiedOnly.map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [] }));
   fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, results }, null, 2));
-  console.log(JSON.stringify({ ok: true, verified: results.length, total: out.length, platforms: SAMPLES.map(s => s.platform) }));
+  console.log(JSON.stringify({ ok: true, verified: results.length, total: verifiedOnly.length, platforms: SAMPLES.map(s => s.platform) }));
 })();
