@@ -1,7 +1,20 @@
 'use strict';
 
+// pkg 打包后 Node 不带 inspector 模块，playwright-core 会 require 它：给个空实现
+try {
+  const Module = require('module');
+  const _origLoad = Module._load;
+  Module._load = function (request, parent, isMain) {
+    if (request === 'inspector') {
+      return { Session: class { constructor() { } connect() { } post() { } on() { } disconnect() { } } };
+    }
+    return _origLoad.call(this, request, parent, isMain);
+  };
+} catch (e) { }
+
 const express = require('express');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { Readable } = require('stream');
 const { execFile } = require('child_process');
@@ -13,7 +26,45 @@ process.on('unhandledRejection', (e) => { try { console.error('[unhandledRejecti
 
 const app = express();
 const PORT = process.env.PORT || 8790;
-const DATA = path.join(__dirname, 'data');
+const HOST = process.env.HOST || '127.0.0.1';
+const IS_PKG = !!process.pkg;
+// exe 版：数据目录按优先级探测（AppData → exe 同目录 → 临时目录），避免只读/受限目录
+function pickBase() {
+  const exeDir = path.dirname(process.execPath);
+  const cands = [
+    path.join(process.env.LOCALAPPDATA || '', 'TVStreamWeb'),
+    path.join(exeDir, 'TVStreamWeb_Data'),
+    path.join(os.tmpdir(), 'TVStreamWeb')
+  ];
+  for (const c of cands) {
+    if (!c || c.startsWith('TVStreamWeb')) continue;
+    try {
+      fs.mkdirSync(path.join(c, 'data'), { recursive: true });
+      const probe = path.join(c, '.write-test');
+      fs.writeFileSync(probe, 'x'); fs.unlinkSync(probe);
+      return c;
+    } catch (e) { }
+  }
+  return path.join(os.tmpdir(), 'TVStreamWeb');
+}
+const BASE = process.env.TVSTREAM_BASE || (IS_PKG ? pickBase() : __dirname);
+const DATA = path.join(BASE, 'data');
+function ensureUserData() {
+  if (!IS_PKG && !process.env.TVSTREAM_BASE) return;
+  try {
+    fs.mkdirSync(DATA, { recursive: true });
+    const tmp = path.join(BASE, 'tmp');
+    fs.mkdirSync(tmp, { recursive: true });
+    process.env.TMP = tmp; process.env.TEMP = tmp;
+    const def = path.join(__dirname, 'data');
+    for (const f of fs.readdirSync(def)) {
+      if (!/\.json$/i.test(f)) continue;
+      const dst = path.join(DATA, f);
+      if (!fs.existsSync(dst)) fs.copyFileSync(path.join(def, f), dst);
+    }
+  } catch (e) { console.error('[ensureUserData]', e.message); }
+}
+ensureUserData();
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
 
 app.use(express.json({ limit: '6mb' }));
@@ -26,7 +77,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
 // ---------------- 数据文件 ----------------
 function dpath(n) { return path.join(DATA, n); }
 function readJson(n, fb) { try { return JSON.parse(fs.readFileSync(dpath(n), 'utf8')); } catch (e) { return fb; } }
-function writeJson(n, o) { fs.writeFileSync(dpath(n), JSON.stringify(o, null, 2)); }
+function writeJson(n, o) { try { fs.mkdirSync(DATA, { recursive: true }); } catch (e) { } fs.writeFileSync(dpath(n), JSON.stringify(o, null, 2)); }
 function logLine(msg) {
   try { fs.appendFileSync(dpath('update.log'), `[${new Date().toISOString()}] ${msg}\n`); } catch (e) { }
 }
@@ -438,6 +489,31 @@ app.post('/api/config', (req, res) => {
 app.get('/api/health', (req, res) => {
   res.json({ ok: true, ts: Date.now(), updateRunning, apiCount: loadApis().length, schedule: getSchedule() });
 });
+app.get('/api/debug-dom', async (req, res) => {
+  try { const html = await dumpDom(String(req.query.url || '')); res.json({ ok: true, len: html.length, links: (html.match(/mgtv\.com\/b\//g) || []).length }); }
+  catch (e) { res.json({ ok: false, error: e.message }); }
+});
+app.get('/api/debug-browser', async (req, res) => {
+  try {
+    const b = await getOfficialBrowser(); const out = { ok: true, version: b.version(), exe: process.execPath };
+    if (req.query.url) {
+      const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, userAgent: UA });
+      const p = await ctx.newPage();
+      try {
+        await p.goto(String(req.query.url), { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(e => { out.gotoErr = e.message; });
+        await p.waitForTimeout(5000);
+        out.title = await p.title().catch(() => '');
+        const html = await p.content().catch(() => '');
+        out.htmlLen = html.length; out.mgtvLinks = (html.match(/mgtv\.com\/b\//g) || []).length;
+        out.text = String(await p.evaluate('document.body.innerText').catch(() => '')).slice(0, 120);
+        if (req.query.find && OFFICIAL_SEARCH[req.query.find]) {
+          out.samples = await p.evaluate(`(function(){var re=new RegExp(${JSON.stringify(OFFICIAL_SEARCH[req.query.find].re)});var out=[];document.querySelectorAll('a[href]').forEach(function(a){var h=a.href||'';if(!re.test(h))return;var im=a.querySelector('img');out.push({h:h.slice(0,80),t:(a.getAttribute('title')||'').slice(0,30),alt:im?(im.alt||'').slice(0,30):'',txt:(a.textContent||'').trim().slice(0,30)})});return out.slice(0,6)})()`).catch(e => 'ERR ' + e.message);
+        }
+      } finally { await ctx.close().catch(() => { }); }
+    }
+    res.json(out);
+  } catch (e) { res.json({ ok: false, error: e.message, exe: process.execPath }); }
+});
 
 // 定时配置
 app.get('/api/schedule', (req, res) => res.json(getSchedule()));
@@ -658,7 +734,7 @@ app.post('/api/test-apis', async (req, res) => {
 });
 
 // 深度实测（真实无头浏览器）：判断每个解析源是否真的出画面
-app.post('/api/deep-check', (req, res) => {
+app.post('/api/deep-check', (req, res) => {  if (IS_PKG || process.versions.electron) return res.json({ ok: false, error: '桌面版不支持本机深度检测，请在 GitHub Actions 云端跑，再用「从 GitHub 同步」拉结果' });
   const sample = (req.body && req.body.sample) || '';
   const args = [path.join(__dirname, 'tools', 'verify-parses.js')];
   if (sample) args.push(sample);
@@ -747,7 +823,7 @@ async function getOfficialBrowser() {
   let pw; try { pw = require('playwright'); } catch (e) { pw = require('playwright-core'); }
   const opts = { headless: true, args: ['--no-sandbox', '--disable-gpu', '--mute-audio'] };
   if (process.env.CHROME_PATH) opts.executablePath = process.env.CHROME_PATH;
-  else if (process.platform === 'win32') { const p = 'C:/Users/Harley/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe'; if (fs.existsSync(p)) opts.executablePath = p; }
+  else { const p = findChromePath(); if (p) opts.executablePath = p; }
   _officialBrowser = await pw.chromium.launch(opts);
   return _officialBrowser;
 }
@@ -826,9 +902,32 @@ async function tencentSearch(kw) {
     const durMin = durMinNum ? durMinNum + '分钟' : '';
     const remarks = [vi.year, durMin, es.showName || '', vi.subTitle || ''].filter(Boolean).join(' · ').slice(0, 40);
     const epsArr = (es.episodeInfoList || []).map((e, i) => ({ name: String(e.title || '').replace(/<[^>]+>/g, '') || ('第' + (i + 1) + '集'), url: e.url, index: i })).filter(e => e.url);
-    out.push({ title, url, episodes: epsArr, official: true, platform: 'tencent', platformName: '腾讯视频', sourceName: '腾讯视频', cover: vi.imgUrl || '', remarks });
+    out.push({ title, url, episodes: epsArr, cid: doc.id, official: true, platform: 'tencent', platformName: '腾讯视频', sourceName: '腾讯视频', cover: vi.imgUrl || '', remarks });
   }
   return out;
+}
+// 腾讯专辑完整选集：PageServer/GetPageData 的 vsite_episode_list（page_size=100 一页拿全）
+async function tencentAlbumEpisodes(cid, vid) {
+  if (!cid) return [];
+  const url = 'https://pbaccess.video.qq.com/trpc.universal_backend_service.page_server_rpc.PageServer/GetPageData?video_appid=3000010&vplatform=2&vversion_name=8.2.95';
+  const body = {
+    page_params: {
+      req_from: 'web_vsite', page_id: 'vsite_episode_list', page_type: 'detail_operation', id_type: '1',
+      page_size: '100', cid, vid: '', lid: '', page_num: '0', page_context: '',
+      detail_page_type: '1', req_type: '6', req_from_second_type: '', year: '', tab_type: '', chapter_name: '', is_nocopyright: 'false'
+    },
+    has_cache: 1
+  };
+  const txt = await curlPostJson(url, body, 'https://v.qq.com/x/cover/' + cid + '.html');
+  const j = JSON.parse(txt.replace(/^\uFEFF/, ''));
+  const mld = (j.data && j.data.module_list_datas) || [];
+  const mod = mld[0] && mld[0].module_datas && mld[0].module_datas[0];
+  const items = (mod && mod.item_data_lists && mod.item_data_lists.item_datas) || [];
+  return items.map((it, i) => {
+    const p = it.item_params || {};
+    const v = String(p.vid || it.item_id || '');
+    return { name: String(p.title || '').replace(/<[^>]+>/g, '').trim(), url: 'https://v.qq.com/x/cover/' + cid + '/' + v + '.html', index: i };
+  }).filter(e => e.name && /^[0-9a-z]{8,}$/i.test(e.url.split('/').pop().replace('.html', '')));
 }
 // 优酷官方搜索接口（GET JSON），返回 v.youku.com/v_show/id_*.html
 async function youkuSearch(kw) {
@@ -875,8 +974,17 @@ async function iqiyiSearch(kw) {
     const pu = String(ai.pageUrl || '');
     if (/^https:\/\/www\.iqiyi\.com\/v_[A-Za-z0-9]+\.html/.test(pu)) u = pu.split('?')[0];
     else { const v = (ai.videos || []).find(x => x && /^https:\/\/www\.iqiyi\.com\/v_/.test(String(x.pageUrl || ''))); if (v) u = String(v.pageUrl).split('?')[0]; }
+    // 主条目没有 pageUrl 时，用 qipuId 查官方 playervideoinfo 的 vu
+    if (!u && mainOk && ai.qipuId) {
+      try {
+        const infoTxt = await fetchText('https://pcw-api.iqiyi.com/video/video/playervideoinfo?tvid=' + encodeURIComponent(ai.qipuId), 'https://www.iqiyi.com/', 10000, 1);
+        const info = JSON.parse(infoTxt.replace(/^\uFEFF/, ''));
+        const vu = info && info.data && info.data.vu;
+        if (vu && /\/v_[A-Za-z0-9]+/.test(vu)) u = String(vu).replace(/^http:/, 'https:').split('?')[0];
+      } catch (e) { }
+    }
     let external = false;
-    // 主条目但没有可解析 URL（电影卡常见）：兜底跳官网搜索页，避免整条丢失
+    // 仍无 URL 时兜底跳官网搜索页，避免整条丢失
     if (!u && mainOk && !CLIP_RE.test(ai.title)) { u = 'https://so.iqiyi.com/so/q_' + encodeURIComponent(ai.title); external = true; }
     if (!u || seen.has(u)) continue;
     if (!mainOk) continue;
@@ -887,6 +995,30 @@ async function iqiyiSearch(kw) {
     out.push({ title: ai.title, url: u, official: true, external, platform: 'iqiyi', platformName: '爱奇艺', sourceName: '爱奇艺', cover: ai.img || '', remarks: [yearTxt].filter(Boolean).join(' · ').slice(0, 40) });
   }
   return out.slice(0, 20);
+}
+// B站官方搜索：all/v2 同时返回 media_ft/media_bangumi 正片与 UGC 视频
+async function bilibiliSearch(kw) {
+  const url = 'https://api.bilibili.com/x/web-interface/search/all/v2?keyword=' + encodeURIComponent(kw);
+  const txt = await fetchText(url, 'https://search.bilibili.com/', 12000, 1);
+  const j = JSON.parse(txt.replace(/^\uFEFF/, ''));
+  const sections = (j.data && j.data.result) || [];
+  const out = []; const seen = new Set();
+  for (const sec of sections) {
+    const type = sec.result_type || '';
+    const arr = Array.isArray(sec.data) ? sec.data : [];
+    for (const o of arr) {
+      const title = String(o.title || o.org_title || '').replace(/<[^>]+>/g, '').trim();
+      if (!title) continue;
+      let u = type === 'video'
+        ? 'https://www.bilibili.com/video/' + (o.bvid || '') + '/'
+        : String(o.url || o.goto_url || '').replace(/^http:/, 'https:');
+      if (!u || seen.has(u)) continue;
+      if (type === 'video' && CLIP_RE.test(title)) continue;
+      seen.add(u);
+      out.push({ title, url: u, official: true, platform: 'bilibili', platformName: 'B站', sourceName: 'B站', cover: o.cover || o.pic || '', remarks: type === 'video' ? 'B站视频' : 'B站正片' });
+    }
+  }
+  return out.slice(0, 30);
 }
 function startsWithKw(t, kw) {
   const s = String(t || '').replace(/^[\s\[\(【（《「『"'“”]+/, '');
@@ -903,12 +1035,59 @@ function coreTitle(t) {
     .replace(/第[一二三四五六七八九十百零]+季/g, '').replace(/[第季期]/g, '')
     .replace(/[0-9０-９]+/g, '').replace(/[一二三四五六七八九十百零]+/g, '');
 }
+function findChromePath() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  if (process.platform !== 'win32') return '';
+  const cands = [
+    'C:/Users/Harley/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe',
+    (process.env.PROGRAMFILES || '') + '/Google/Chrome/Application/chrome.exe',
+    (process.env['PROGRAMFILES(X86)'] || '') + '/Google/Chrome/Application/chrome.exe',
+    (process.env.LOCALAPPDATA || '') + '/Google/Chrome/Application/chrome.exe',
+    (process.env['PROGRAMFILES(X86)'] || '') + '/Microsoft/Edge/Application/msedge.exe',
+    (process.env.PROGRAMFILES || '') + '/Microsoft/Edge/Application/msedge.exe'
+  ];
+  return cands.find(f => { try { return f && fs.existsSync(f); } catch (e) { return false; } }) || '';
+}
+function dumpDom(url) {
+  return new Promise((resolve, reject) => {
+    const exe = findChromePath();
+    if (!exe) return reject(new Error('未找到 Chrome/Edge'));
+    const udd = path.join(BASE, 'tmp', 'chrome-profile');
+    try { fs.mkdirSync(udd, { recursive: true }); } catch (e) { }
+    execFile(exe, ['--headless=new', '--disable-gpu', '--no-sandbox', '--mute-audio', '--no-first-run', '--user-data-dir=' + udd, '--virtual-time-budget=9000', '--dump-dom', url], { maxBuffer: 32 * 1024 * 1024, timeout: 30000, windowsHide: true }, (err, stdout) => err ? reject(err) : resolve(String(stdout || '')));
+  });
+}
+async function domSearch(plat, kw) {
+  const cfg = OFFICIAL_SEARCH[plat]; if (!cfg) return [];
+  const pageUrl = cfg.tpl.replace('{kw}', encodeURIComponent(kw));
+  const html = await dumpDom(pageUrl);
+  const $ = cheerio.load(html); const re = new RegExp(cfg.re); const best = {};
+  $('a[href]').each((i, a) => {
+    let h = $(a).attr('href') || '';
+    try { h = new URL(h, pageUrl).href; } catch (e) { }
+    if (h.startsWith('//')) h = 'https:' + h;
+    const bv = h.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/);
+    if (bv) h = 'https://www.bilibili.com/video/' + bv[1] + '/'; else h = h.split('?')[0].split('#')[0];
+    if (!re.test(h)) return;
+    const im = $(a).find('img').first();
+    let cover = im.attr('src') || im.attr('data-src') || '';
+    if (cover.startsWith('//')) cover = 'https:' + cover;
+    if (!best[h]) best[h] = { title: '', score: -1, cover: '' };
+    let t = ($(a).attr('title') || '').trim(); let sc = t ? 3 : 0;
+    if (!t) { t = (im.attr('alt') || '').trim(); if (t) sc = 2; }
+    if (!t) { t = $(a).text().trim(); if (t) sc = 1; }
+    if (sc > best[h].score) { best[h].title = t.slice(0, 60); best[h].score = sc; }
+    if (!best[h].cover && cover) best[h].cover = cover;
+  });
+  return Object.keys(best).slice(0, 40).map(u => ({ title: best[u].title, url: u, cover: best[u].cover }));
+}
 async function officialSearch(kw, platform) {
   const plats = platform && platform !== 'auto' ? [platform] : ['bilibili', 'mgtv', 'tencent', 'youku', 'iqiyi'];
   let out = [];
   if (plats.includes('tencent')) { try { out = out.concat(await tencentSearch(kw)); } catch (e) { logLine('腾讯搜索失败: ' + e.message); } }
   if (plats.includes('youku')) { try { out = out.concat(await youkuSearch(kw)); } catch (e) { logLine('优酷搜索失败: ' + e.message); } }
   if (plats.includes('iqiyi')) { try { out = out.concat(await iqiyiSearch(kw)); } catch (e) { logLine('爱奇艺搜索失败: ' + e.message); } }
+  if (plats.includes('bilibili')) { try { out = out.concat(await bilibiliSearch(kw)); } catch (e) { logLine('B站搜索失败: ' + e.message); } }
   // 错别字容错：餐厅↔餐馆（常把"龙餐馆"打成"龙餐厅"），只补腾讯/爱奇艺快接口
   const variants = [];
   if (/餐厅/.test(kw)) variants.push(kw.replace(/餐厅/g, '餐馆'));
@@ -917,37 +1096,25 @@ async function officialSearch(kw, platform) {
     if (plats.includes('tencent')) { try { out = out.concat(await tencentSearch(v)); } catch (e) { } }
     if (plats.includes('iqiyi')) { try { out = out.concat(await iqiyiSearch(v)); } catch (e) { } }
   }
-  const headlessPlats = plats.filter(p => p !== 'tencent' && p !== 'youku' && p !== 'iqiyi');
+  const headlessPlats = plats.filter(p => p !== 'tencent' && p !== 'youku' && p !== 'iqiyi' && p !== 'bilibili');
   if (headlessPlats.length) {
-    const b = await getOfficialBrowser();
-    const ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, userAgent: UA });
+    let ctx = null;
+    try { const b = await getOfficialBrowser(); ctx = await b.newContext({ viewport: { width: 1366, height: 900 }, userAgent: UA }); }
+    catch (e) { logLine('无头浏览器不可用，改用 dump-dom: ' + (e && e.message)); }
     const one = async (plat) => {
       const cfg = OFFICIAL_SEARCH[plat]; if (!cfg) return [];
-      const page = await ctx.newPage(); const items = [];
+      const items = []; let page = null; let found = [];
       try {
+        if (ctx) {
+        page = await ctx.newPage();
         await page.goto(cfg.tpl.replace('{kw}', encodeURIComponent(kw)), { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => { });
         await page.waitForTimeout(4500);
         for (let i = 0; i < 3; i++) { await page.mouse.wheel(0, 2000).catch(() => { }); await page.waitForTimeout(1000); }
-        const found = await page.evaluate((reStr) => {
-          const re = new RegExp(reStr); const best = {};
-          document.querySelectorAll('a[href]').forEach(a => {
-            let h = a.href || '';
-            if (h.startsWith('//')) h = 'https:' + h;
-            const bv = h.match(/bilibili\.com\/video\/(BV[0-9A-Za-z]+)/);
-            if (bv) h = 'https://www.bilibili.com/video/' + bv[1] + '/'; else h = h.split('?')[0].split('#')[0];
-            if (!re.test(h)) return;
-            const im = a.querySelector('img');
-            let cover = im ? (im.currentSrc || im.src || im.getAttribute('data-src') || '') : '';
-            if (cover.startsWith('//')) cover = 'https:' + cover;
-            if (!best[h]) best[h] = { title: '', score: -1, cover: '' };
-            let t = (a.getAttribute('title') || '').trim(); let sc = t ? 3 : 0;
-            if (!t) { t = im && im.alt ? im.alt.trim() : ''; if (t) sc = 2; }
-            if (!t) { t = (a.textContent || '').trim(); if (t) sc = 1; }
-            if (sc > best[h].score) { best[h].title = t.slice(0, 60); best[h].score = sc; }
-            if (!best[h].cover && cover) best[h].cover = cover;
-          });
-          return Object.keys(best).slice(0, 40).map(u => ({ title: best[u].title, url: u, cover: best[u].cover }));
-        }, cfg.re).catch(() => []);
+        const evalJs = `(function(){var re=new RegExp(${JSON.stringify(cfg.re)});var best={};document.querySelectorAll('a[href]').forEach(function(a){var h=a.href||'';if(h.indexOf('//')===0)h='https:'+h;var bv=h.match(/bilibili\\.com\\/video\\/(BV[0-9A-Za-z]+)/);if(bv)h='https://www.bilibili.com/video/'+bv[1]+'/';else h=h.split('?')[0].split('#')[0];if(!re.test(h))return;var im=a.querySelector('img');var cover=im?(im.currentSrc||im.src||im.getAttribute('data-src')||''):'';if(cover.indexOf('//')===0)cover='https:'+cover;if(!best[h])best[h]={title:'',score:-1,cover:''};var t=(a.getAttribute('title')||'').trim();var sc=t?3:0;if(!t){t=im&&im.alt?im.alt.trim():'';if(t)sc=2}if(!t){t=(a.textContent||'').trim();if(t)sc=1}if(sc>best[h].score){best[h].title=t.slice(0,60);best[h].score=sc}if(!best[h].cover&&cover)best[h].cover=cover});return Object.keys(best).slice(0,40).map(function(u){return {title:best[u].title,url:u,cover:best[u].cover}})})()`;
+        found = await page.evaluate(evalJs).catch(() => []);
+        } else {
+          found = await domSearch(plat, kw);
+        }
         if (plat === 'mgtv') {
           // 芒果：/h/{showId} 节目页 + /b/{showId}/{vid} 剧集页，按 showId 聚合成"节目 + 选集"
           const showNames = {}; const groups = {};
@@ -983,17 +1150,25 @@ async function officialSearch(kw, platform) {
           items.push({ title: t, url: f.url.split('?')[0], cover: f.cover || '', official: true, platform: plat, platformName: platformName(plat), sourceName: platformName(plat) });
         });
         }
-      } catch (e) { }
-      await page.close().catch(() => { });
+      } catch (e) { logLine('无头搜索失败(' + plat + '): ' + (e && e.message)); }
+      if (page) await page.close().catch(() => { });
       return items;
     };
     for (const p of headlessPlats) { out = out.concat(await one(p)); }
-    await ctx.close().catch(() => { });
+    if (ctx) await ctx.close().catch(() => { });
   }
   const seenU = new Set();
   out = out.filter(x => x && x.url && !seenU.has(x.url) && (seenU.add(x.url), true));
   return out;
 }
+app.get('/api/album-episodes', async (req, res) => {
+  try {
+    const platform = String(req.query.platform || '');
+    if (platform !== 'tencent') return res.json({ episodes: [] });
+    const episodes = await tencentAlbumEpisodes(String(req.query.cid || ''), String(req.query.vid || ''));
+    res.json({ episodes });
+  } catch (e) { res.json({ episodes: [], error: e.message }); }
+});
 app.post('/api/official-search', async (req, res) => {
   const kw = String((req.body && req.body.keyword) || '').trim();
   const platform = (req.body && req.body.platform) || 'auto';
@@ -1036,8 +1211,9 @@ function ghUrlCandidates(t) {
   if (t.direct) return /\/$/.test(t.direct) ? [t.direct + 'data/verified.json'] : [t.direct];
   const out = [];
   for (const b of t.branches) {
-    out.push(`https://cdn.jsdelivr.net/gh/${t.owner}/${t.repo}@${b}/${t.path}`);
+    // raw 优先；jsDelivr 的 @main 有缓存，放后面并加时间戳破缓存
     out.push(`https://raw.githubusercontent.com/${t.owner}/${t.repo}/${b}/${t.path}`);
+    out.push(`https://cdn.jsdelivr.net/gh/${t.owner}/${t.repo}@${b}/${t.path}?t=${Date.now()}`);
   }
   return out;
 }
@@ -1102,8 +1278,11 @@ app.post('/api/sync-from-github', async (req, res) => {
   catch (e) { res.status(500).json({ ok: false, error: e.message }); }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
   console.log(`TVStreamWeb running: http://127.0.0.1:${PORT}`);
+  if (IS_PKG && !process.env.TVSTREAM_NO_OPEN) {
+    setTimeout(() => { try { require('child_process').exec(`cmd /c start "" http://127.0.0.1:${PORT}`); } catch (e) { } }, 800);
+  }
   startScheduler();
   logLine(`服务启动，端口 ${PORT}`);
   // 首次启动若无健康数据，后台跑一次健康检测（不阻塞服务）
