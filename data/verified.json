@@ -39,7 +39,10 @@
       "url": "https://aibox.eu.org/?url={url}",
       "verified": true,
       "playsOn": [
+        "tencent",
         "iqiyi",
+        "youku",
+        "mgtv",
         "bilibili"
       ]
     },
