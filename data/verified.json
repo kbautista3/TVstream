@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T16:30:43.090Z",
+  "updatedAt": "2026-12-09T04:47:36.443Z",
   "samples": [
     {
       "platform": "tencent",
@@ -135,5 +135,9 @@
         "bilibili"
       ]
     }
-  ]
+  ],
+  "fullCount": 4,
+  "partialCount": 6,
+  "fullPlatformTarget": 10,
+  "partialTarget": 10
 }
