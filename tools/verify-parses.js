@@ -13,8 +13,9 @@ const DATA = path.join(ROOT, 'data', 'parse_apis.json');
 const CAND = path.join(ROOT, 'data', 'candidates.json');
 const VERIFIED = path.join(ROOT, 'data', 'verified.json');
 const TESTURLS = path.join(ROOT, 'data', 'test_urls.json');
-const MAX_TEST = Number(process.env.MAX_CANDIDATES || 30);
-const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92'];
+const MAX_TEST = Number(process.env.MAX_CANDIDATES || 80);
+const MAX_CONC = Number(process.env.MAX_CONCURRENCY || 4);
+const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92', 'jx.77flv.cc', 'pouyun.com', '77dpw.vip', 'luckyblank.cn', 'bd.jx.cn', 'aidouer.net', 'free.maccms.xyz'];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 let SAMPLES = [{ platform: 'tencent', url: 'https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html' }];
@@ -44,7 +45,7 @@ const EVAL = () => {
 async function testOne(ctx, target, depth) {
   const page = await ctx.newPage();
   let r = { playing: false, videos: [], iframes: [] };
-  try { await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => { }); await page.waitForTimeout(8000); r = await page.evaluate(EVAL).catch(() => r); } catch (e) { }
+  try { await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => { }); await page.waitForTimeout(6000); r = await page.evaluate(EVAL).catch(() => r); } catch (e) { }
   if (!r.playing && depth > 0) { for (const fu of (r.iframes || [])) { if (!/url=|jiexi|\/jx|play|api/i.test(fu)) continue; const inner = await testOne(ctx, fu, depth - 1); if (inner.playing) { await page.close().catch(() => { }); return { ...inner, viaIframe: fu }; } } }
   await page.close().catch(() => { });
   return r;
@@ -73,7 +74,7 @@ async function testOne(ctx, target, depth) {
   const ctx = await browser.newContext({ viewport: { width: 1000, height: 640 } });
 
   const info = new Map(); // url -> {playing, playsOn[]}
-  let idx = 0; const CONC = 3;
+  let idx = 0; const CONC = MAX_CONC;
   async function worker() {
     while (idx < testList.length) {
       const it = testList[idx++];
