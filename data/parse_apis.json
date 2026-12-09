@@ -33,7 +33,10 @@
       "verifiedTitle": "实测可播 2026/12/8 11:09:03",
       "lastSync": 1796734614669,
       "playsOn": [
+        "tencent",
         "iqiyi",
+        "youku",
+        "mgtv",
         "bilibili"
       ]
     },
