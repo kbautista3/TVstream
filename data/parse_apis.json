@@ -11,8 +11,9 @@
       "health": "ok",
       "verified": true,
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "实测可播 2026/12/8 11:09:03",
+      "lastSync": 1796734614669,
       "playsOn": [
         "bilibili"
       ]
@@ -28,13 +29,11 @@
       "health": "ok",
       "verified": true,
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "实测可播 2026/12/8 11:09:03",
+      "lastSync": 1796734614669,
       "playsOn": [
-        "tencent",
         "iqiyi",
-        "youku",
-        "mgtv",
         "bilibili"
       ]
     },
@@ -49,45 +48,49 @@
       "verified": true,
       "health": "ok",
       "hasPlayer": true,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "实测可播 2026/12/8 11:09:43",
+      "lastSync": 1796734614669,
       "playsOn": [
         "tencent",
-        "youku",
         "mgtv"
       ]
     },
     {
       "id": "auto_e35byb",
-      "name": "web",
+      "name": "maccms",
       "type": "iframe",
       "url": "https://free.maccms.xyz/?url={url}",
       "enabled": true,
       "verified": true,
       "platforms": [],
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "priority": 4,
+      "playsOn": [
+        "iqiyi",
+        "youku"
+      ],
+      "lastSync": 1796718219975,
+      "health": "ok",
+      "hasPlayer": true
+    },
+    {
+      "id": "auto_77flv",
+      "name": "77flv",
+      "type": "iframe",
+      "url": "https://jx.77flv.cc/?url={url}",
+      "enabled": true,
+      "verified": true,
       "playsOn": [
         "tencent",
         "iqiyi",
         "youku",
-        "mgtv"
-      ]
-    },
-    {
-      "id": "ifr_789",
-      "name": "789解析",
-      "type": "iframe",
-      "url": "https://jiexi.789jiexi.com/?url={url}",
-      "enabled": true,
-      "priority": 5,
+        "mgtv",
+        "bilibili"
+      ],
       "platforms": [],
-      "verified": false,
-      "health": "ok",
-      "hasPlayer": false,
-      "lastCheck": 1796715361412,
-      "verifiedTitle": "",
-      "playsOn": []
+      "lastCheck": 1796743767106,
+      "priority": 5
     },
     {
       "id": "ifr_bd",
@@ -97,11 +100,97 @@
       "enabled": true,
       "priority": 6,
       "platforms": [],
+      "verified": true,
+      "health": "ok",
+      "hasPlayer": false,
+      "lastCheck": 1796747443088,
+      "verifiedTitle": "",
+      "lastSync": 1796734614669,
+      "playsOn": [
+        "bilibili"
+      ]
+    },
+    {
+      "id": "auto_pouyun",
+      "name": "pouyun",
+      "type": "iframe",
+      "url": "https://www.pouyun.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "iqiyi",
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1796747443088,
+      "priority": 7
+    },
+    {
+      "id": "auto_77dpw",
+      "name": "77dpw",
+      "type": "iframe",
+      "url": "https://www.77dpw.vip/88888888/jiexi.html?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "youku"
+      ],
+      "platforms": [],
+      "lastCheck": 1796747443088,
+      "priority": 8
+    },
+    {
+      "id": "auto_luckyblank",
+      "name": "luckyblank",
+      "type": "iframe",
+      "url": "http://www.luckyblank.cn/wuxinjx/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "youku",
+        "mgtv",
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1796747443088,
+      "priority": 9
+    },
+    {
+      "id": "auto_aidouer",
+      "name": "aidouer",
+      "type": "iframe",
+      "url": "https://jx.aidouer.net/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "youku",
+        "mgtv",
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1796747443088,
+      "priority": 10
+    },
+    {
+      "id": "ifr_789",
+      "name": "789解析",
+      "type": "iframe",
+      "url": "https://jiexi.789jiexi.com/?url={url}",
+      "enabled": true,
+      "priority": 11,
+      "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -110,13 +199,14 @@
       "type": "iframe",
       "url": "https://jx.xmflv.com/?url={url}",
       "enabled": true,
-      "priority": 7,
+      "priority": 12,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -125,13 +215,14 @@
       "type": "iframe",
       "url": "https://www.playm3u8.cn/jiexi.php?url={url}",
       "enabled": true,
-      "priority": 8,
+      "priority": 13,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -140,13 +231,14 @@
       "type": "iframe",
       "url": "https://www.pangujiexi.com/pangu/?url={url}",
       "enabled": true,
-      "priority": 9,
+      "priority": 14,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -155,13 +247,14 @@
       "type": "iframe",
       "url": "https://jx.m3u8.tv/jiexi/?url={url}",
       "enabled": true,
-      "priority": 10,
+      "priority": 15,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -170,13 +263,14 @@
       "type": "iframe",
       "url": "https://www.jiexila.com/?url={url}",
       "enabled": true,
-      "priority": 11,
+      "priority": 16,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -185,13 +279,14 @@
       "type": "iframe",
       "url": "https://www.8090g.cn/jiexi/?url={url}",
       "enabled": true,
-      "priority": 12,
+      "priority": 17,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -200,13 +295,14 @@
       "type": "iframe",
       "url": "https://yparse.ik9.cc/index.php?url={url}",
       "enabled": true,
-      "priority": 13,
+      "priority": 18,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -215,13 +311,14 @@
       "type": "iframe",
       "url": "https://v.jiasu7.top/jx.php?url={url}",
       "enabled": true,
-      "priority": 14,
+      "priority": 19,
       "platforms": [],
       "verified": false,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796715361412,
+      "lastCheck": 1796743372026,
       "verifiedTitle": "",
+      "lastSync": 1796734614669,
       "playsOn": []
     },
     {
@@ -230,13 +327,15 @@
       "type": "json",
       "url": "http://xiutan.shiyifacai.com/json/qingfeng.php?url={url}",
       "enabled": false,
-      "priority": 15,
+      "priority": 20,
       "platforms": [],
       "ok": true,
       "health": "ok",
       "hasPlayer": false,
-      "lastCheck": 1796702846876,
-      "verified": false
+      "lastCheck": 1796743372026,
+      "verified": false,
+      "lastSync": 1796734614669,
+      "playsOn": []
     }
   ]
 }
