@@ -15,6 +15,23 @@ const SOURCES = [
   'https://cdn.jsdelivr.net/gh/ttt12334/video-analytic-interfaces@master/README.md',
   'https://raw.githubusercontent.com/liu673cn/box/main/m.json',
   'https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/0707.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/0821.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/0825.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/0826.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/0827.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/367.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/9918.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/99188.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/XYQ.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/fty.json',
+  'https://raw.githubusercontent.com/qist/tvbox/master/js.json',
+  'https://raw.githubusercontent.com/WDXwang/tvbox-data/main/tvbox.json',
+  'https://raw.githubusercontent.com/WDXwang/tvbox-data/main/interfaces.json',
+  'https://raw.githubusercontent.com/takeheartt/tvbox-sub/main/tvbox.json',
+  'https://raw.githubusercontent.com/Lightconer/tvbox-source/main/tvbox.json',
+  'https://raw.githubusercontent.com/jinenge/tvbox/main/tvbox.json',
+  'https://raw.githubusercontent.com/thevip001/tvbox-agg/main/apilinks.txt',
   'https://note.9527.nyc.mn/config/view_diary.php?id=54',
   'https://blog.websem.cc/1573.html'
 ];
@@ -27,7 +44,7 @@ const CONFIG_LISTS = [
   'https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/api_list.json',
   'https://raw.githubusercontent.com/felixiao/TVBoxSource/main/tvbox%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB.txt'
 ];
-const MAX_CONFIGS = Number(process.env.MAX_CONFIGS || 60);
+const MAX_CONFIGS = Number(process.env.MAX_CONFIGS || 150);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 function cleanJson(raw) {
