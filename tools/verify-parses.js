@@ -100,15 +100,19 @@ async function testOne(ctx, target, depth) {
     else if (inf.playing) out.push({ id: 'auto_' + Math.random().toString(36).slice(2, 8), name: it.name, type: 'iframe', url: it.url, enabled: true, verified: true, playsOn: inf.playsOn, platforms: [], lastCheck: Date.now() });
   }
   // 只保留 verified 接口，不再把未验证/失效接口写回清单
-  const verifiedOnly = out.filter(a => a.verified).map(a => ({ ...a, enabled: true }));
-  verifiedOnly.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
-  verifiedOnly.forEach((a, k) => { a.priority = k + 1; });
-  if (verifiedOnly.length < MIN_VERIFIED) {
-    console.error(`[FAIL] only ${verifiedOnly.length} verified, required ${MIN_VERIFIED}; keep existing GitHub data`);
+  const FULL_PLATFORMS = ['tencent', 'iqiyi', 'youku', 'mgtv', 'bilibili'];
+  const allVerified = out.filter(a => a.verified).map(a => ({ ...a, enabled: true }));
+  const isFull = a => new Set(a.playsOn || []).size >= FULL_PLATFORMS.length;
+  const full = allVerified.filter(isFull).slice(0, 10);
+  const partial = allVerified.filter(a => !isFull(a) && (a.playsOn || []).length > 0).slice(0, 10);
+  const selected = [...full, ...partial];
+  selected.forEach((a, k) => { a.priority = k + 1; });
+  if (selected.length < MIN_VERIFIED) {
+    console.error(`[FAIL] only ${selected.length} verified, required ${MIN_VERIFIED}; keep existing GitHub data`);
     process.exit(2);
   }
-  fs.writeFileSync(DATA, JSON.stringify({ parseApis: verifiedOnly }, null, 2));
-  const results = verifiedOnly.map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [] }));
-  fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, results }, null, 2));
-  console.log(JSON.stringify({ ok: true, verified: results.length, total: verifiedOnly.length, platforms: SAMPLES.map(s => s.platform) }));
+  fs.writeFileSync(DATA, JSON.stringify({ parseApis: selected }, null, 2));
+  const results = selected.map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [], fullPlatform: isFull(a) }));
+  fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, fullCount: full.length, partialCount: partial.length, fullPlatformTarget: 10, partialTarget: 10, results }, null, 2));
+  console.log(JSON.stringify({ ok: true, verified: results.length, full: full.length, partial: partial.length, total: selected.length, platforms: SAMPLES.map(s => s.platform) }));
 })();
