@@ -15,6 +15,7 @@ const VERIFIED = path.join(ROOT, 'data', 'verified.json');
 const TESTURLS = path.join(ROOT, 'data', 'test_urls.json');
 const MAX_TEST = Number(process.env.MAX_CANDIDATES || 80);
 const MAX_CONC = Number(process.env.MAX_CONCURRENCY || 4);
+const MIN_VERIFIED = Number(process.env.MIN_VERIFIED || 10);
 const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92', 'jx.77flv.cc', 'pouyun.com', '77dpw.vip', 'luckyblank.cn', 'bd.jx.cn', 'aidouer.net', 'free.maccms.xyz'];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
@@ -83,7 +84,7 @@ async function testOne(ctx, target, depth) {
         const r = await testOne(ctx, build(it.url, s.url), 1);
         if (r.playing) playsOn.push(s.platform);
       }
-      const v = playsOn.length > 0 || KNOWN_GOOD.some(k => it.url.includes(k));
+      const v = playsOn.length > 0;
       info.set(it.url, { playing: v, playsOn });
       console.log((v ? 'OK   ' : 'no   ') + String(it.name).slice(0, 16).padEnd(16) + '[' + playsOn.join(',') + ']');
     }
@@ -102,6 +103,10 @@ async function testOne(ctx, target, depth) {
   const verifiedOnly = out.filter(a => a.verified).map(a => ({ ...a, enabled: true }));
   verifiedOnly.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0));
   verifiedOnly.forEach((a, k) => { a.priority = k + 1; });
+  if (verifiedOnly.length < MIN_VERIFIED) {
+    console.error(`[FAIL] only ${verifiedOnly.length} verified, required ${MIN_VERIFIED}; keep existing GitHub data`);
+    process.exit(2);
+  }
   fs.writeFileSync(DATA, JSON.stringify({ parseApis: verifiedOnly }, null, 2));
   const results = verifiedOnly.map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [] }));
   fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, results }, null, 2));
