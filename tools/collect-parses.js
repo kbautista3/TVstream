@@ -14,8 +14,20 @@ const SOURCES = [
   'https://cdn.jsdelivr.net/gh/whyyy-404/video_freevip@3.7.1/vip-video.user.js',
   'https://cdn.jsdelivr.net/gh/ttt12334/video-analytic-interfaces@master/README.md',
   'https://raw.githubusercontent.com/liu673cn/box/main/m.json',
-  'https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json'
+  'https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json',
+  'https://note.9527.nyc.mn/config/view_diary.php?id=54',
+  'https://blog.websem.cc/1573.html'
 ];
+const CONFIG_LISTS = [
+  'https://cdn.jsdelivr.net/gh/lubin776/tvbox-api-backup@main/api_list.json',
+  'https://cdn.jsdelivr.net/gh/lubin776/tvbox-api-backup@main/list.txt',
+  'https://cdn.jsdelivr.net/gh/felixiao/TVBoxSource@main/tvbox%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB.txt',
+  'https://cdn.jsdelivr.net/gh/TVboxorg/TVbox@main/sources.yaml',
+  'https://cdn.jsdelivr.net/gh/wuxierj/TVBox@main/README.md',
+  'https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/api_list.json',
+  'https://raw.githubusercontent.com/felixiao/TVBoxSource/main/tvbox%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB.txt'
+];
+const MAX_CONFIGS = Number(process.env.MAX_CONFIGS || 60);
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 function cleanJson(raw) {
@@ -40,9 +52,27 @@ function extractFromText(text) {
   // 1) JSON parses
   try {
     const j = JSON.parse(cleanJson(text));
-    const push = (o) => { if (o && o.url) found.push({ name: o.name || 'remote', url: o.url }); };
-    if (Array.isArray(j.parses)) j.parses.forEach(push);
-    else if (Array.isArray(j)) j.forEach(x => (typeof x === 'string' ? found.push({ name: 'remote', url: x }) : push(x)));
+    const push = (o) => {
+      if (!o) return;
+      if (typeof o === 'string') { found.push({ name: 'remote', url: o }); return; }
+      if (typeof o === 'object') {
+        const u = o.url || o.api || o.jx || o.parse || o.parse_url || o.api_url;
+        if (typeof u === 'string') found.push({ name: o.name || 'remote', url: u });
+      }
+    };
+    const take = (v) => {
+      if (Array.isArray(v)) v.forEach(push);
+      else if (v && typeof v === 'object') Object.values(v).forEach(push);
+    };
+    // 常见：parses / parse / 解析 / spider 等字段；兼容对象和数组
+    for (const key of ['parses', 'parse', 'jx', 'parsers', '解析', 'api']) {
+      if (j[key] !== undefined) take(j[key]);
+    }
+    if (Array.isArray(j)) j.forEach(push);
+    else if (j.parses === undefined && j.parse === undefined && j.jx === undefined) {
+      // 有些配置把 parses 藏在 data/site 下
+      for (const key of ['data', 'site', 'config']) if (j[key]) take(j[key]);
+    }
   } catch (e) { /* not json */ }
   // 2) 文本里的 http 链接
   const re = /(https?:\/\/[^\s"'<>，。`()\[\]\\]+)/g; let m;
@@ -62,6 +92,30 @@ async function get(url) {
   } catch (e) { return ''; } finally { clearTimeout(t); }
 }
 
+async function collectConfigCandidates(add) {
+  const configUrls = new Set();
+  for (const src of CONFIG_LISTS) {
+    const text = await get(src);
+    if (!text) { console.log('skip(配置列表空):', src.slice(0, 80)); continue; }
+    const urls = text.match(/https?:\/\/[^\s"'<>，。`]+/g) || [];
+    for (const u of urls) {
+      if (/\.(json|txt|ya?ml)(\?|$)/i.test(u) || /\/(tv|box|api)(\?|$)/i.test(u)) configUrls.add(u);
+    }
+  }
+  const list = [...configUrls].slice(0, MAX_CONFIGS);
+  console.log('配置列表发现', configUrls.size, '个配置，抓取前', list.length, '个');
+  let i = 0;
+  await Promise.all(Array.from({ length: 10 }, async () => {
+    while (i < list.length) {
+      const u = list[i++];
+      const text = await get(u);
+      if (!text) continue;
+      const found = extractFromText(text);
+      found.forEach(x => add(x.name || 'config', x.url));
+    }
+  }));
+}
+
 (async () => {
   const map = new Map();
   const add = (name, tpl) => { const u = norm(tpl); if (!u) return; if (!map.has(u)) map.set(u, { name: (name || 'remote').slice(0, 20), url: u }); };
@@ -74,6 +128,8 @@ async function get(url) {
     list.forEach(x => add(x.name, x.url));
     console.log('采集', src.split('/').slice(-2).join('/'), '候选+', list.length, '累计', map.size);
   }
+  // 深入抓取 TVBox 配置清单里的 parses
+  await collectConfigCandidates(add);
   // 保留现有清单里的已知可用
   try {
     const cur = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'parse_apis.json'), 'utf8')).parseApis || [];
