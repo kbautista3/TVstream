@@ -27,11 +27,11 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Collect candidates from internet
         env:
-          MAX_CONFIGS: '80'
+          MAX_CONFIGS: '150'
         run: node tools/collect-parses.js
       - name: Verify (prefilter + real browser)
         env:
-          MAX_CANDIDATES: '150'
+          MAX_CANDIDATES: '300'
           MAX_CONCURRENCY: '4'
           MIN_VERIFIED: '10'
         run: node tools/verify-parses.js
