@@ -28,6 +28,8 @@ jobs:
       - name: Collect candidates from internet
         env:
           MAX_CONFIGS: '150'
+          DISCOVERY_LIMIT: '25'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/collect-parses.js
       - name: Verify (prefilter + real browser)
         env:
