@@ -149,3 +149,10 @@ TVStreamWeb/
 
 搜索后会出现「官网搜索（新窗口）」一行：腾讯/爱奇艺/优酷/芒果/B站，可点开在官网自行浏览。
 
+
+## 每日解析接口采集
+
+- `tools/collect-parses.js`：从公开接口清单、TVBox 配置源采集，当前可抓取约 469 条候选（含 80 个配置文件展开）
+- `tools/verify-parses.js`：先做 HTTP 预筛，再用真实 Chromium 在腾讯/爱奇艺/优酷/芒果/B站五个样本上实测；默认最多验证 150 条
+- `.github/workflows/verify-parses.yml`：每天北京时间 04:00 自动运行并提交 `data/parse_apis.json`、`data/verified.json`、`data/candidates.json`
+- 新增实测可用：`77flv`（五平台播放通过）
