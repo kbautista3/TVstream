@@ -1267,11 +1267,13 @@ async function syncGithubVerified(url) {
       added++;
     }
   }
-  apis.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0)); apis.forEach((a, i) => { a.priority = i + 1; });
-  writeJson('parse_apis.json', { parseApis: apis });
+  // 只保留 verified 接口，未验证的旧条目/远端条目全部剔除
+  const verifiedOnly = apis.filter(a => a.verified).map(a => ({ ...a, enabled: true }));
+  verifiedOnly.sort((a, b) => (b.verified ? 1 : 0) - (a.verified ? 1 : 0)); verifiedOnly.forEach((a, i) => { a.priority = i + 1; });
+  writeJson('parse_apis.json', { parseApis: verifiedOnly });
   writeJson('gh_sync.json', { url: u, lastSync: Date.now() });
-  logLine(`从 GitHub 同步解析源(${verified.url})：更新 ${updated}，新增 ${added}`);
-  return { ok: true, updated, added, total: apis.length, verified: apis.filter(a => a.verified).length, source: verified.url };
+  logLine(`从 GitHub 同步解析源(${verified.url})：更新 ${updated}，新增 ${added}，仅保留 ${verifiedOnly.length} 个 verified`);
+  return { ok: true, updated, added, total: verifiedOnly.length, verified: verifiedOnly.length, source: verified.url };
 }
 app.post('/api/sync-from-github', async (req, res) => {
   try { const url = (req.body && req.body.url) || getGhSync().url; res.json(await syncGithubVerified(url)); }
