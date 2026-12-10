@@ -33,7 +33,12 @@ const SOURCES = [
   'https://raw.githubusercontent.com/jinenge/tvbox/main/tvbox.json',
   'https://raw.githubusercontent.com/thevip001/tvbox-agg/main/apilinks.txt',
   'https://note.9527.nyc.mn/config/view_diary.php?id=54',
-  'https://blog.websem.cc/1573.html'
+  'https://blog.websem.cc/1573.html',
+  'https://raw.githubusercontent.com/qist/tvbox/master/README.md',
+  'https://raw.githubusercontent.com/gaotianliuyun/gao/master/README.md',
+  'https://raw.githubusercontent.com/liu673cn/box/main/README.md',
+  'https://raw.githubusercontent.com/whyyy-404/video_freevip/main/README.md',
+  'https://raw.githubusercontent.com/ttt12334/video-analytic-interfaces/master/README.md'
 ];
 const CONFIG_LISTS = [
   'https://cdn.jsdelivr.net/gh/lubin776/tvbox-api-backup@main/api_list.json',
@@ -42,7 +47,10 @@ const CONFIG_LISTS = [
   'https://cdn.jsdelivr.net/gh/TVboxorg/TVbox@main/sources.yaml',
   'https://cdn.jsdelivr.net/gh/wuxierj/TVBox@main/README.md',
   'https://raw.githubusercontent.com/lubin776/tvbox-api-backup/main/api_list.json',
-  'https://raw.githubusercontent.com/felixiao/TVBoxSource/main/tvbox%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB.txt'
+  'https://raw.githubusercontent.com/felixiao/TVBoxSource/main/tvbox%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB.txt',
+  'https://raw.githubusercontent.com/qist/tvbox/master/README.md',
+  'https://raw.githubusercontent.com/gaotianliuyun/gao/master/README.md',
+  'https://raw.githubusercontent.com/liu673cn/box/main/README.md'
 ];
 const MAX_CONFIGS = Number(process.env.MAX_CONFIGS || 150);
 const DISCOVERY_LIMIT = Number(process.env.DISCOVERY_LIMIT || 25);
@@ -52,7 +60,12 @@ const DISCOVERY_QUERIES = [
   "tvbox config in:name,description",
   "tvbox parses in:name,description",
   "tvbox 接口 in:name,description",
-  "tvbox-api in:name,description"
+  "tvbox-api in:name,description",
+  "tvbox json in:name,description",
+  "tvbox 源 in:name,description",
+  "tvbox 解析 in:name,description",
+  "tvbox live in:name,description",
+  "tvbox spider in:name,description"
 ];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
