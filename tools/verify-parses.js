@@ -103,9 +103,9 @@ async function testOne(ctx, target, depth) {
     else if (inf.playing) out.push({ id: 'auto_' + Math.random().toString(36).slice(2, 8), name: it.name, type: 'iframe', url: it.url, enabled: true, verified: true, playsOn: inf.playsOn, platforms: [], lastCheck: Date.now() });
   }
   // 只保留 verified 接口，不再把未验证/失效接口写回清单
-  const FULL_PLATFORMS = ['tencent', 'iqiyi', 'youku', 'mgtv', 'bilibili'];
+  const FULL_PLATFORMS = ['tencent', 'iqiyi', 'mgtv']; // 最低全平台标准：腾讯/爱奇艺/芒果
   const allVerified = out.filter(a => a.verified && !/luckyblank/i.test(String(a.name || '') + ' ' + String(a.url || ''))).map(a => ({ ...a, enabled: true }));
-  const isFull = a => new Set(a.playsOn || []).size >= FULL_PLATFORMS.length;
+  const isFull = a => FULL_PLATFORMS.every(p => (a.playsOn || []).includes(p));
   const full = allVerified.filter(isFull).slice(0, 10);
   const partial = allVerified.filter(a => !isFull(a) && (a.playsOn || []).length > 0).slice(0, 10);
   const selected = [...full, ...partial];
@@ -116,6 +116,6 @@ async function testOne(ctx, target, depth) {
   }
   fs.writeFileSync(DATA, JSON.stringify({ parseApis: selected }, null, 2));
   const results = selected.map(a => ({ name: a.name, type: a.type, url: a.url, verified: true, playsOn: a.playsOn || [], fullPlatform: isFull(a) }));
-  fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, fullCount: full.length, partialCount: partial.length, fullPlatformTarget: 10, partialTarget: 10, results }, null, 2));
+  fs.writeFileSync(VERIFIED, JSON.stringify({ updatedAt: new Date().toISOString(), samples: SAMPLES, count: results.length, fullCount: full.length, partialCount: partial.length, fullPlatformTarget: 10, fullPlatformStandard: FULL_PLATFORMS, partialTarget: 10, results }, null, 2));
   console.log(JSON.stringify({ ok: true, verified: results.length, full: full.length, partial: partial.length, total: selected.length, platforms: SAMPLES.map(s => s.platform) }));
 })();
