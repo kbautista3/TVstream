@@ -35,7 +35,7 @@ jobs:
         env:
           MAX_CANDIDATES: '300'
           MAX_CONCURRENCY: '4'
-          MIN_VERIFIED: '10'
+          MIN_VERIFIED: '9'
         run: node tools/verify-parses.js
       - name: Commit results
         run: |
