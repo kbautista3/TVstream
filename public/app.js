@@ -83,7 +83,9 @@ async function loadConfig() {
 
 // ---------------- 解析接口表格 ----------------
 function platformLabel(api) {
-  const pf = Array.isArray(api.platforms) ? api.platforms : [];
+  const core = ['tencent', 'iqiyi', 'mgtv'];
+  const pf = Array.isArray(api.playsOn) && api.playsOn.length ? api.playsOn : (Array.isArray(api.platforms) ? api.platforms : []);
+  if (core.every(x => pf.includes(x))) return '全平台';
   if (!pf.length) return '通用';
   return pf.map(x => PLATFORM_NAMES[x] || x).join(' / ');
 }
@@ -226,14 +228,27 @@ async function openDetail(item) {
 }
 
 // 官方结果：列出全部集数供选（腾讯合集带 episodeInfoList）
-function openOfficialEpisodes(item) {
+async function openOfficialEpisodes(item) {
   currentTitle = item.title;
-  showStatus(`《${item.title}》共 ${item.episodes.length} 集 —— 选一集播放`);
+  let eps = item.episodes || [];
+  if (item.platform === 'tencent') {
+    const cid = item.cid || ((String(item.url || '').match(/\/x\/cover\/([^\/]+)/) || [])[1] || '');
+    const vid = String(((eps[0] && eps[0].url) || item.url || '')).split('/').pop().replace('.html', '');
+    if (cid) {
+      showStatus('加载完整选集…');
+      try {
+        const r = await getJSON('/api/album-episodes?platform=tencent&cid=' + encodeURIComponent(cid) + '&vid=' + encodeURIComponent(vid));
+        if (r.episodes && r.episodes.length > eps.length) eps = r.episodes;
+      } catch (e) { }
+    }
+  }
+  item.episodes = eps;
+  showStatus(`《${item.title}》共 ${eps.length} 集 —— 选一集播放`);
   const box = $('#episodes'); box.innerHTML = '';
   const head = document.createElement('div'); head.className = 'eps-head';
-  head.textContent = `${item.title}（${item.episodes.length} 集）`;
+  head.textContent = `${item.title}（${eps.length} 集）`;
   const wrap = document.createElement('div'); wrap.className = 'eps';
-  item.episodes.forEach((ep, idx) => {
+  eps.forEach((ep, idx) => {
     const b = document.createElement('div'); b.className = 'ep';
     b.textContent = ep.name || ('第' + (idx + 1) + '集');
     b.title = ep.url || '';
