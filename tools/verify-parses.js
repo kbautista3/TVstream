@@ -15,8 +15,8 @@ const VERIFIED = path.join(ROOT, 'data', 'verified.json');
 const TESTURLS = path.join(ROOT, 'data', 'test_urls.json');
 const MAX_TEST = Number(process.env.MAX_CANDIDATES || 80);
 const MAX_CONC = Number(process.env.MAX_CONCURRENCY || 4);
-const MIN_VERIFIED = Number(process.env.MIN_VERIFIED || 10);
-const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92', 'jx.77flv.cc', 'pouyun.com', '77dpw.vip', 'luckyblank.cn', 'bd.jx.cn', 'aidouer.net', 'free.maccms.xyz'];
+const MIN_VERIFIED = Number(process.env.MIN_VERIFIED || 9);
+const KNOWN_GOOD = ['jx.lxyy.club', 'aibox.eu.org', '45.207.198.92', 'jx.77flv.cc', 'pouyun.com', '77dpw.vip', 'bd.jx.cn', 'aidouer.net', 'free.maccms.xyz'];
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36';
 
 let SAMPLES = [{ platform: 'tencent', url: 'https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html' }];
@@ -46,7 +46,7 @@ const EVAL = () => {
 async function testOne(ctx, target, depth) {
   const page = await ctx.newPage();
   let r = { playing: false, videos: [], iframes: [] };
-  try { await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => { }); await page.waitForTimeout(6000); r = await page.evaluate(EVAL).catch(() => r); } catch (e) { }
+  try { await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 12000 }).catch(() => { }); await page.waitForTimeout(Number(process.env.BROWSER_WAIT_MS || 4000)); r = await page.evaluate(EVAL).catch(() => r); } catch (e) { }
   if (!r.playing && depth > 0) { for (const fu of (r.iframes || [])) { if (!/url=|jiexi|\/jx|play|api/i.test(fu)) continue; const inner = await testOne(ctx, fu, depth - 1); if (inner.playing) { await page.close().catch(() => { }); return { ...inner, viaIframe: fu }; } } }
   await page.close().catch(() => { });
   return r;
@@ -80,7 +80,10 @@ async function testOne(ctx, target, depth) {
     while (idx < testList.length) {
       const it = testList[idx++];
       const playsOn = [];
-      for (const s of SAMPLES) {
+      for (let si = 0; si < SAMPLES.length; si++) {
+        // 首平台失败就不可能是全平台，直接淘汰，节省大量 90 分钟预算
+        if (si > 0 && playsOn.length === 0) break;
+        const s = SAMPLES[si];
         const r = await testOne(ctx, build(it.url, s.url), 1);
         if (r.playing) playsOn.push(s.platform);
       }
@@ -101,7 +104,7 @@ async function testOne(ctx, target, depth) {
   }
   // 只保留 verified 接口，不再把未验证/失效接口写回清单
   const FULL_PLATFORMS = ['tencent', 'iqiyi', 'youku', 'mgtv', 'bilibili'];
-  const allVerified = out.filter(a => a.verified).map(a => ({ ...a, enabled: true }));
+  const allVerified = out.filter(a => a.verified && !/luckyblank/i.test(String(a.name || '') + ' ' + String(a.url || ''))).map(a => ({ ...a, enabled: true }));
   const isFull = a => new Set(a.playsOn || []).size >= FULL_PLATFORMS.length;
   const full = allVerified.filter(isFull).slice(0, 10);
   const partial = allVerified.filter(a => !isFull(a) && (a.playsOn || []).length > 0).slice(0, 10);
