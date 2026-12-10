@@ -1,11 +1,9 @@
 {
-  "updatedAt": "2026-12-08",
-  "note": "真实播放链接样本（每平台一条），用于验证解析源可用性",
+  "updatedAt": "2026-12-10",
+  "note": "核心三平台真实播放样本；全平台最低标准为腾讯+爱奇艺+芒果",
   "urls": [
-    { "platform": "tencent", "url": "https://v.qq.com/x/cover/mzc00200320xf0c/k41035e2y07.html" },
-    { "platform": "iqiyi", "url": "https://www.iqiyi.com/v_1fl5vbynu54.html" },
-    { "platform": "youku", "url": "https://v.youku.com/v_show/id_XNjU4NDQ4ODU2OA==.html" },
-    { "platform": "mgtv", "url": "https://www.mgtv.com/b/895919/24823980.html" },
-    { "platform": "bilibili", "url": "https://www.bilibili.com/video/BV1ZJjN6QEkd/" }
+    { "platform": "tencent", "url": "https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html" },
+    { "platform": "iqiyi", "url": "https://www.iqiyi.com/v_12ea763r6pw.html" },
+    { "platform": "mgtv", "url": "https://www.mgtv.com/h/877914.html" }
   ]
 }
