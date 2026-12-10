@@ -27,14 +27,14 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Collect candidates from internet
         env:
-          MAX_CONFIGS: '150'
-          DISCOVERY_LIMIT: '25'
+          MAX_CONFIGS: '250'
+          DISCOVERY_LIMIT: '50'
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/collect-parses.js
       - name: Verify (prefilter + real browser)
         env:
-          MAX_CANDIDATES: '300'
-          MAX_CONCURRENCY: '4'
+          MAX_CANDIDATES: '400'
+          MAX_CONCURRENCY: '6'
           MIN_VERIFIED: '9'
         run: node tools/verify-parses.js
       - name: Commit results
