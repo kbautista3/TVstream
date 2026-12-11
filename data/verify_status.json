@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "at": "2026-12-11T12:49:52.397Z",
+  "candidates": 633,
+  "prefilterPassed": 117,
+  "tested": 80,
+  "verifiedAll": 7,
+  "full": 0,
+  "wide": 2,
+  "partial": 5,
+  "selected": 7,
+  "minRequired": 3,
+  "samples": [
+    {
+      "platform": "tencent",
+      "url": "https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html"
+    },
+    {
+      "platform": "tencent",
+      "url": "https://v.qq.com/x/cover/mzc002000tqsinr/q4103diqvfg.html"
+    },
+    {
+      "platform": "iqiyi",
+      "url": "https://www.iqiyi.com/v_12ea763r6pw.html"
+    },
+    {
+      "platform": "iqiyi",
+      "url": "https://www.iqiyi.com/v_1ewmjgivkm4.html"
+    },
+    {
+      "platform": "youku",
+      "url": "https://v.youku.com/v_show/id_XNjU4NDQ4ODU2OA==.html"
+    },
+    {
+      "platform": "mgtv",
+      "url": "https://www.mgtv.com/h/877914.html"
+    },
+    {
+      "platform": "mgtv",
+      "url": "https://www.mgtv.com/b/918293/24878519.html"
+    },
+    {
+      "platform": "bilibili",
+      "url": "https://www.bilibili.com/video/BV1QACjz4E6n"
+    },
+    {
+      "platform": "bilibili",
+      "url": "https://www.bilibili.com/video/BV1GJ411x7h7"
+    }
+  ],
+  "samplesPerPlatform": 2,
+  "coverage": {
+    "tencent": 3,
+    "iqiyi": 2,
+    "youku": 5,
+    "mgtv": 4,
+    "bilibili": 0
+  }
+}

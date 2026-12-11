@@ -8,11 +8,29 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent"
+        "iqiyi",
+        "youku",
+        "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1796983733548,
+      "lastCheck": 1796993392397,
       "priority": 1
+    },
+    {
+      "id": "auto_cv4dzz",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://www.jiexila.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "iqiyi",
+        "youku",
+        "mgtv"
+      ],
+      "platforms": [],
+      "lastCheck": 1796993392397,
+      "priority": 2
     },
     {
       "id": "auto_gju32p",
@@ -22,11 +40,12 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent"
+        "tencent",
+        "youku"
       ],
       "platforms": [],
-      "lastCheck": 1796983733548,
-      "priority": 2
+      "lastCheck": 1796993392397,
+      "priority": 3
     },
     {
       "id": "auto_kcdbfv",
@@ -36,25 +55,55 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent"
+        "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1796983733548,
-      "priority": 3
+      "lastCheck": 1796993392397,
+      "priority": 4
     },
     {
-      "id": "auto_1qvfhh",
-      "name": "线路Ⓛ",
+      "id": "auto_knvm52",
+      "name": "web",
       "type": "iframe",
-      "url": "http://www.wpsseo.cn/jiexi/?jx={url}",
+      "url": "http://45.207.198.92:8899/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "youku",
+        "mgtv"
+      ],
+      "platforms": [],
+      "lastCheck": 1796993392397,
+      "priority": 5
+    },
+    {
+      "id": "auto_7ak8sg",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "platforms": [],
+      "lastCheck": 1796993392397,
+      "priority": 6
+    },
+    {
+      "id": "auto_x5ehos",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://aibox.eu.org/?url={url}",
       "enabled": true,
       "verified": true,
       "playsOn": [
         "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1796983733548,
-      "priority": 4
+      "lastCheck": 1796993392397,
+      "priority": 7
     }
   ]
 }
