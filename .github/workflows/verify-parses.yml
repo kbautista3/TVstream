@@ -49,7 +49,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "chore: collect & verify parse interfaces [skip ci]"; git push; fi
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "chore: collect & verify parse interfaces [skip ci]"
+          # 运行期间可能有人（或另一个 run）推了新提交，push 失败就 rebase 重试
+          for i in 1 2 3; do
+            if git push; then echo "pushed"; exit 0; fi
+            echo "push rejected, rebase and retry ($i)"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME:-main}" || true
+            sleep 3
+          done
+          echo "push failed after retries"; exit 1
       - name: Announce verify outcome
         if: always()
         run: echo "verify step outcome = ${{ steps.verify.outcome }}（failure 表示本轮通过数低于阈值，已保留上一版数据）"
