@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T05:06:59.361Z",
-  "count": 479,
+  "updatedAt": "2026-12-11T04:08:50.063Z",
+  "count": 645,
   "candidates": [
     {
       "name": "公众号：肥猫宝贝",
@@ -1307,28 +1307,12 @@
       "url": "https://daina.hk/api/?key=e1e84ecae847b6e4a1a27fd4611f45f5&url={url}"
     },
     {
-      "name": "web",
-      "url": "https://www.ikdmjx.com/?url={url}"
-    },
-    {
       "name": "嗷呜",
       "url": "https://free.maccms.xyz?url={url}"
     },
     {
       "name": "真帅",
       "url": "https://jx.77flv.cc/?url={url}"
-    },
-    {
-      "name": "-咸鱼-",
-      "url": "https://jx.xymp4.cc/?url={url}"
-    },
-    {
-      "name": "-zui-",
-      "url": "https://jx.zui.cm/?url={url}"
-    },
-    {
-      "name": "-夜幕-",
-      "url": "https://yemu.xyz/?url={url}"
     },
     {
       "name": "线路6",
@@ -1341,6 +1325,18 @@
     {
       "name": "线路10",
       "url": "https://www.ckplayer.vip/jiexi/?url={url}"
+    },
+    {
+      "name": "-咸鱼-",
+      "url": "https://jx.xymp4.cc/?url={url}"
+    },
+    {
+      "name": "-zui-",
+      "url": "https://jx.zui.cm/?url={url}"
+    },
+    {
+      "name": "-夜幕-",
+      "url": "https://yemu.xyz/?url={url}"
     },
     {
       "name": "王",
@@ -1463,44 +1459,296 @@
       "url": "http://jk.ys.ylxzz.cn/jx/?url={url}"
     },
     {
-      "name": "测试",
-      "url": "http://27.124.4.42:4567/jhjson/ceshi.php?url={url}"
+      "name": "神秘的哥哥们",
+      "url": "http://api.888484.xyz/jiexi/米太硬.php?url={url}"
     },
     {
-      "name": "菜妮丝",
-      "url": "https://jx.cainisi.cf/?v={url}"
+      "name": "web",
+      "url": "http://38.75.136.137:98/gslb/dsdqca/jxwshd.m3u8?auth=test20251009&url={url}"
     },
     {
-      "name": "思古3",
-      "url": "https://jsap.attakids.com/?url={url}"
+      "name": "web",
+      "url": "http://38.75.136.137:98/gslb/dsdqpub/jxwshd.m3u8?auth=testpub&url={url}"
     },
     {
-      "name": "yangtu",
-      "url": "https://jx.yangtu.top/?url={url}"
+      "name": "web",
+      "url": "https://ax.jx.cn/apii.php?url={url}"
     },
     {
-      "name": "365",
+      "name": "web",
+      "url": "https://maoyingshi.cc/api.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://110.42.2.115:880/analysis/json/?uid=2100&my=fgjnoqstLMRUZ03489&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.bozrc.com:4433/player/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://api.m3u8.tv:5678/home/api?type=ys&uid=1931000&key=gktuvyzABEORSYZ135&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vip.nxflv.com/home/api?uid=701203&key=bltuyCEFKLTX013679&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://106.55.234.91:4433/?url={url}"
+    },
+    {
+      "name": "web",
       "url": "https://chaxun.truechat365.com/?url={url}"
     },
     {
-      "name": "MW0",
-      "url": "https://parse.mw0.cc/?url={url}"
+      "name": "web",
+      "url": "https://a.dxzj88.com/jxrrm/jiami.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://sz.dxzj88.com/jxrjrm/jiaomi.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vip.rongxingvr.top/api/?type=ys&key=JJEZkZIhzkA4cUtBfR&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.mczdyw.com/xg.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://www.aiaine.com/api/?key=kVqmG5dAQ5dZTcECw8&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://svip.rongxingvr.top/api/?key=niBgMGXVdCQhsmeEBK&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://app.iminna.com/jx/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vvip.funsline.cn/api/?key=3xWfEoDf4V9p9Y20CR&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jhpc.manduhu.com/j1217.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://103.40.240.46/jh/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://za.kuanjv.com/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://json.pangujiexi.com:12345/json.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.youhuifuligou.com/json/?id=7&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://json.hfyrw.com/mao.go?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vip.aiaine.com/api/?key=8FN8gNAySnvJiMllxZ&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://json.5lp.net/json.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vip.rongxingvr.top/api/?key=JJEZkZIhzkA4cUtBfR&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://api.m3u8.tv:5678/home/api?type=ys&uid=9105801&key=huwxFGILMOQSTUZ679&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://languangyingshiziyuan.1080zy.top/longtengzy.php/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://aa.xkys.tv/json.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://svip.spchat.top/api/?type=ys&key=bKemW41JnxmQb4l67h&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vip.aiaine.com/api/?key=fOWaGgFU45zlIjvbHI&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://svip.iremind.me/api/?key=A5Db8HF8c8FSIOR6R1&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jmwl.qd234.cn/v/?v={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://1.117.152.239:39000/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.parwix.com:4433/player/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.parwix.com:4433/player/analysis.php?v={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://s.2tu.uk/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://xrm3u8.qd234.cn/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.daiguaji.com/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.58g8.com/1/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://vip.legendwhb.cn/m3u8.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://ys.ling00.cn/CL4K/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://app.okmedcos.com/4k/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://cj.rycjapi.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://hhzyapi.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://api.apibdzy.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://lovedan.net/api.php/provide/vod{url}"
+    },
+    {
+      "name": "自建解析(NAS直连)",
+      "url": "http://192.168.1.194:8105/parse?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod{url}"
+    },
+    {
+      "name": "4K解析",
+      "url": "http://112.74.124.75:8899/jiexi/api.php?url={url}"
+    },
+    {
+      "name": "1080解析1",
+      "url": "https://jxjson.icu/neibu.php?url={url}"
+    },
+    {
+      "name": "1080解析",
+      "url": "https://jf.lemiaoyun.cn/api/?key=86950663b3198d25885fdf61501a3366&url={url}"
+    },
+    {
+      "name": "牛牛",
+      "url": "https://jiexi.niuniuzy.org/m3u8/?url={url}"
+    },
+    {
+      "name": "解析2",
+      "url": "http://119.91.123.253:2345/Api/yun.php?url={url}"
+    },
+    {
+      "name": "西瓜1",
+      "url": "https://t1.qlplayer.cyou/player/analysis.php?v={url}"
+    },
+    {
+      "name": "西瓜2",
+      "url": "https://t1.qlplayer.cyou/player/?url={url}"
+    },
+    {
+      "name": "初恋1",
+      "url": "https://ys.zf520.cn/addons/dp/player/index.php?key=0&url={url}"
+    },
+    {
+      "name": "初恋2",
+      "url": "https://ys.zf520.cn/addons/dp/player/dp.php?key=0&from=&id=&api=&url={url}"
+    },
+    {
+      "name": "观音解析",
+      "url": "http://61.147.93.21:8090/index.php?url={url}"
+    },
+    {
+      "name": "茶杯解析",
+      "url": "http://110.42.2.247:880/analysis/json/?uid=2449&my=acfgikquvzFGJRW459&url={url}"
+    },
+    {
+      "name": "盖碗解析",
+      "url": "http://119.91.123.253:1234/Api/cs.php?url=2449&my=acfgikquvzFGJRW459&url={url}"
+    },
+    {
+      "name": "青柑嗅探",
+      "url": "http://www.miaoys.cc/vip/?url={url}"
+    },
+    {
+      "name": "岩茶嗅探",
+      "url": "https://jx.ppjbk.cn/?url={url}"
+    },
+    {
+      "name": "红茶嗅探",
+      "url": "https://jx.4kdv.com/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://127.0.0.1:7891/parse/?thread=0&proxy=&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://6181006.xyz/html/abou.html?url=&&{url}"
+    },
+    {
+      "name": "json四",
+      "url": "https://vip.mosangkeji.com:443/api/?key=q7mSY5L8ssbm1J3Eai&url={url}"
+    },
+    {
+      "name": "json五",
+      "url": "http://110.42.2.247:880/analysis/json/?uid=2148&my=ehmqrtuCEJNQTVX047&format=json&url={url}"
+    },
+    {
+      "name": "vip嗅探",
+      "url": "https://vip.lianfaka.com/vip/?url={url}"
     },
     {
       "name": "freejson",
       "url": "https://h5.freejson.xyz/player/?url={url}"
-    },
-    {
-      "name": "parwix稳定",
-      "url": "https://jx.bozrc.com:4433/player/?url={url}"
-    },
-    {
-      "name": "parwix1",
-      "url": "https://jx.parwix.com:4433/player/?url={url}"
-    },
-    {
-      "name": "parwix2",
-      "url": "https://jx.parwix.com:4433/player/analysis.php?v={url}"
     },
     {
       "name": "油果",
@@ -1520,6 +1768,422 @@
     },
     {
       "name": "web",
+      "url": "https://hhjx.hhplayer.com/api.php;post;url=+var{url}"
+    },
+    {
+      "name": "无意云",
+      "url": "https://qsy.wya6.cn/unified_parse.php?key=ozZZQ&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.maoyanjx.top/player/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://zb.688768.xyz/jiudian/jddb.php?member=liubwdefd34&playurl=http://120.84.96.42:808/hls/81/index.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0001_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0002_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0003_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/0004_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0005_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0016_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0006_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0007_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0008_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0009_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0010_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0011_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0012_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0013_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0014_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0015_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1029_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1007_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/1004_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/1005_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1003_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1002_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/1008_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/1018_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/1041_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/0137_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0128_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0124_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0127_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0122_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0107_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0125_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0126_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0130_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0138_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0135_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/0117_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0121_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0132_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1000_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1013_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0139_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0142_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0123_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0131_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0113_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0119_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0120_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0137_2.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1009_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1011_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/faacts/1006_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1012_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/0116_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1023_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1014_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1028_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://183.94.40.49:9901/tsfile/live/1030_1.m3u8?key=txiptv&url=tvzb.com{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/bzggH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/bzzhH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/bzxw_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/CDTV-3_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/CDTV-5_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/CDTV-2_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/CDTV-1_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/CDTV-4_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/dzgg_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/dzxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/emsxw_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/eyxw_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/gxzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/gaxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/ghxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/gyggH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/gyzhH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/jjxw_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/qwxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/jgxwzhH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/jkhdst_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/lsggpd_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/lsxwzh_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/lzxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/mbxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/myxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/myetH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/myytH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/mzxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/mcxw_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/ncxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/pgxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/pzhytH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/pcxw_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/pjxw_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/swxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/sfx_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/tcq_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/tjxwH265_4000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/wtqxwzh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/yagg_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
+      "url": "http://www.dszbdq.com/guoguo.php?xh=3&url=http://live.rxip.sc96655.com/live/yazh_2000.m3u8{url}"
+    },
+    {
+      "name": "web",
       "url": "https://json2.hgyx.vip/home/api?type=ys&uid=2941923&key=efghjlsxABEFHIKMOZ&url={url}"
     },
     {
@@ -1531,12 +2195,36 @@
       "url": "https://dmjx.m3u8.tv/?url={url}"
     },
     {
-      "name": "Super",
-      "url": "https://super.playr.top/?url={url}"
+      "name": "测试",
+      "url": "http://27.124.4.42:4567/jhjson/ceshi.php?url={url}"
     },
     {
-      "name": "爱心",
-      "url": "http://119.91.123.253:2345/Api/yun.php?url={url}"
+      "name": "菜妮丝",
+      "url": "https://jx.cainisi.cf/?v={url}"
+    },
+    {
+      "name": "思古3",
+      "url": "https://jsap.attakids.com/?url={url}"
+    },
+    {
+      "name": "yangtu",
+      "url": "https://jx.yangtu.top/?url={url}"
+    },
+    {
+      "name": "MW0",
+      "url": "https://parse.mw0.cc/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://www.ikdmjx.com/?url={url}"
+    },
+    {
+      "name": "公众号：六趣",
+      "url": "http://kmp.us.kg/api/?key=A2gODYCEHBd4tVLsbv&url={url}"
+    },
+    {
+      "name": "Super",
+      "url": "https://super.playr.top/?url={url}"
     },
     {
       "name": "观山",
@@ -1553,42 +2241,6 @@
     {
       "name": "web",
       "url": "http://8.155.50.80/xiayexk.php?url={url}"
-    },
-    {
-      "name": "3-麒麟",
-      "url": "https://www.cygqw.com/jiexi/jiekou-2/?url={url}"
-    },
-    {
-      "name": "星辰云解析",
-      "url": "https://json.xn--9kq078cdn3a.cc/api/?key=GMp1H9mKRKVriBulRT&url={url}"
-    },
-    {
-      "name": "刚刚走过",
-      "url": "http://jx.fuqizhishi.com:63/API.php?appkey=feimao&url={url}"
-    },
-    {
-      "name": "tg255免费",
-      "url": "https://jx.255jx.tk/api/?key=YYac1YA1lkwwf3an4G&url={url}"
-    },
-    {
-      "name": "风起兖州",
-      "url": "http://jx.gbxy.net.cn/?url={url}"
-    },
-    {
-      "name": "江湖1080",
-      "url": "http://211.99.99.236:4567/jhjson/ceshi.php?url={url}"
-    },
-    {
-      "name": "keyu",
-      "url": "http://newjiexi.gotka.top/keyu3.php?url={url}"
-    },
-    {
-      "name": "荣兴",
-      "url": "http://jx.dygfsdy.com/home/api?type=ys&uid=129415&key=acdmoruwxCDEKPZ679&url={url}"
-    },
-    {
-      "name": "公众号：六趣",
-      "url": "http://kmp.us.kg/api/?key=A2gODYCEHBd4tVLsbv&url={url}"
     },
     {
       "name": "web",
@@ -1615,12 +2267,120 @@
       "url": "http://yunhai.qijiyun.vip/home/api?type=ys&uid=177259&key=dijnouxKNOQSTUWXY5&url={url}"
     },
     {
-      "name": "机缘巧盒凯弟",
+      "name": "web",
+      "url": "http://jx.84jia.com/fflzm3u8ts.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://122.228.84.103:7777/api/?key=AIN9Y1Sca7qJSzInL5&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://124.220.58.210:991/api/?key=Mffwe8CZdCP9fqVBN0&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://121.62.61.51:6888/api/?key=eIQ9JzXVIzkY3ZSoEZ&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://www.libhd.com/play/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://json.oorl.cn/api/?key=xdLCoyFT4zZGVlI4vj&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://api.cnmcom.com/webcloud/nmsvip.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jx.centos.chat/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://static-proxy.07voda.fun/api/jiexi/07vods-01.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://42.157.129.144:2323/CH/caihong_1993138546.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jxdp.codermart.net/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://www.cgdyw.net/jiexi/jiexi-gf/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://jxxcc-cc.dianshia.top:8821/api/?key=UAOfSBFIaFI3IvLi8r&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://122.228.84.103:7777/api/?key=TJ5aojxggobuP4CTTw&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://42.157.129.139:7788/json/aiku.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://103.233.255.142:1133/?url={url}"
+    },
+    {
+      "name": "web",
       "url": "http://y1.ys.33love.cn:8665/lunxun/index.php?url={url}"
     },
     {
       "name": "web",
-      "url": "https://maya.x3322.net/api/index?parsesId=5&parsesUrl={url}"
+      "url": "http://119.91.31.224:9004/changzhang.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://121.62.61.51:6888/api/?key=qy9VEMeeqwl3nI4gvA&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://json.84jia.com/home/api?type=ys&uid=11154896&key=cefgiksvwyCGINV047&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://py.newdays.cc/lunxun/json.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://122.228.84.103:7777/api/?key=qhBtN1ciPmdvPV83tX&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://stray.serv00.net/s3.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://stray.serv00.net/s4.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://stray.serv00.net/s5.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://api.xn--od1aq39b.net/api/?key=l80ttV8dvu7OXdFShJ&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://jxjson.cf/json_balabala.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://42.51.37.161:5678/json/520239app9/gf2.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://jx.lem.icu/api/?key=027181cefdc41cfdd2efa074f2fcf722&url={url}"
     },
     {
       "name": "盘古",
@@ -1655,16 +2415,44 @@
       "url": "https://live.fanmingming.com/player/?vurl={url}"
     },
     {
-      "name": "夜猫超解析",
-      "url": "http://42.157.129.144:2323/CH/caihong_1993138546.php?url={url}"
+      "name": "web",
+      "url": "https://maya.x3322.net/api/index?parsesId=5&parsesUrl={url}"
+    },
+    {
+      "name": "3-麒麟",
+      "url": "https://www.cygqw.com/jiexi/jiekou-2/?url={url}"
+    },
+    {
+      "name": "星辰云解析",
+      "url": "https://json.xn--9kq078cdn3a.cc/api/?key=GMp1H9mKRKVriBulRT&url={url}"
+    },
+    {
+      "name": "刚刚走过",
+      "url": "http://jx.fuqizhishi.com:63/API.php?appkey=feimao&url={url}"
+    },
+    {
+      "name": "tg255免费",
+      "url": "https://jx.255jx.tk/api/?key=YYac1YA1lkwwf3an4G&url={url}"
+    },
+    {
+      "name": "风起兖州",
+      "url": "http://jx.gbxy.net.cn/?url={url}"
+    },
+    {
+      "name": "江湖1080",
+      "url": "http://211.99.99.236:4567/jhjson/ceshi.php?url={url}"
+    },
+    {
+      "name": "keyu",
+      "url": "http://newjiexi.gotka.top/keyu3.php?url={url}"
+    },
+    {
+      "name": "荣兴",
+      "url": "http://jx.dygfsdy.com/home/api?type=ys&uid=129415&key=acdmoruwxCDEKPZ679&url={url}"
     },
     {
       "name": "夜猫超聚合",
       "url": "https://hd.396pay.cn/lib/diy/?key=pFELnzclw6RdhxNlH6&url={url}"
-    },
-    {
-      "name": "夜猫超解析2",
-      "url": "https://jxjson.cf/json_balabala.php?url={url}"
     },
     {
       "name": "高清解析",
@@ -1679,20 +2467,12 @@
       "url": "https://jx.777jiexi.com/player/?next=https://www.woaimoon.com/vod/98780-9-2.html&url={url}"
     },
     {
-      "name": "dy6g",
-      "url": "https://vip.lianfaka.com/vip/?url={url}"
-    },
-    {
       "name": "🐱0号",
       "url": "http://91fanli.top/m3u8/?url={url}"
     },
     {
       "name": "🐱3号",
       "url": "https://jiexi.555jiexi.net:555/player/?url={url}"
-    },
-    {
-      "name": "🐱21号",
-      "url": "https://jx.ppjbk.cn/?url={url}"
     },
     {
       "name": "🐱24号",
@@ -1709,6 +2489,10 @@
     {
       "name": "🐱腾讯备用",
       "url": "https://go.yh0523.cn/y.cy?url={url}"
+    },
+    {
+      "name": "Q1解析",
+      "url": "https://parse.ikunfk.cc/parse/sign/8698eafb816d87f28262c8e280c71078?url={url}"
     },
     {
       "name": "腾讯专用",
@@ -1751,14 +2535,6 @@
       "url": "https://player.iizny.com/?url={url}"
     },
     {
-      "name": "CGD",
-      "url": "https://www.cgdyw.net/jiexi/jiexi-gf/?url={url}"
-    },
-    {
-      "name": "JXDP",
-      "url": "https://jxdp.codermart.net/?url={url}"
-    },
-    {
       "name": "优酷",
       "url": "https://www.ckmov.com/?url={url}"
     },
@@ -1779,124 +2555,12 @@
       "url": "http://49.235.238.58:678/?url={url}"
     },
     {
-      "name": "Q1解析",
-      "url": "https://parse.ikunfk.cc/parse/sign/8698eafb816d87f28262c8e280c71078?url={url}"
-    },
-    {
-      "name": "4K",
-      "url": "https://jx.4kdv.com/?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://jx.84jia.com/fflzm3u8ts.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://122.228.84.103:7777/api/?key=AIN9Y1Sca7qJSzInL5&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://124.220.58.210:991/api/?key=Mffwe8CZdCP9fqVBN0&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://121.62.61.51:6888/api/?key=eIQ9JzXVIzkY3ZSoEZ&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://www.libhd.com/play/?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://json.oorl.cn/api/?key=xdLCoyFT4zZGVlI4vj&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://api.cnmcom.com/webcloud/nmsvip.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://jx.centos.chat/?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://static-proxy.07voda.fun/api/jiexi/07vods-01.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://110.42.2.247:880/analysis/json/?uid=2449&my=acfgikquvzFGJRW459&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://jxxcc-cc.dianshia.top:8821/api/?key=UAOfSBFIaFI3IvLi8r&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://122.228.84.103:7777/api/?key=TJ5aojxggobuP4CTTw&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://42.157.129.139:7788/json/aiku.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://103.233.255.142:1133/?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://119.91.31.224:9004/changzhang.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://121.62.61.51:6888/api/?key=qy9VEMeeqwl3nI4gvA&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://json.84jia.com/home/api?type=ys&uid=11154896&key=cefgiksvwyCGINV047&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://py.newdays.cc/lunxun/json.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://122.228.84.103:7777/api/?key=qhBtN1ciPmdvPV83tX&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://stray.serv00.net/s3.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://stray.serv00.net/s4.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://stray.serv00.net/s5.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://api.xn--od1aq39b.net/api/?key=l80ttV8dvu7OXdFShJ&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://42.51.37.161:5678/json/520239app9/gf2.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://jx.lem.icu/api/?key=027181cefdc41cfdd2efa074f2fcf722&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://vip.mosangkeji.com:443/api/?key=q7mSY5L8ssbm1J3Eai&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://110.42.2.247:880/analysis/json/?uid=2148&my=ehmqrtuCEJNQTVX047&format=json&url={url}"
-    },
-    {
       "name": "web",
       "url": "https://gitee.com/starlinkapi/pan/raw/master/jar/popup.jar?v=25&url={url}"
+    },
+    {
+      "name": "云解析",
+      "url": "https://yparse.jn1.cc/index.php?url={url}"
     },
     {
       "name": "web",
