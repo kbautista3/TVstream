@@ -37,8 +37,11 @@ jobs:
         id: verify
         continue-on-error: true
         env:
-          MAX_CANDIDATES: '400'
+          MAX_CANDIDATES: '80'
           MAX_CONCURRENCY: '6'
+          SAMPLES_PER_PLATFORM: '2'
+          BROWSER_WAIT_MS: '4500'
+          CLICK_WAIT_MS: '2500'
           MIN_VERIFIED: '3'
         run: node tools/verify-parses.js
       - name: Publish VipVideo list
