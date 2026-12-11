@@ -97,10 +97,41 @@ function buildList(items) {
 (function main() {
   const force = process.argv.includes('--force');
   const src = loadSource();
-  const list = buildList(src.items || []);
+  let list = buildList(src.items || []);
 
   const prev = readJson(OUT, null);
   const prevCount = (prev && prev.count) || 0;
+  const prevList = (prev && Array.isArray(prev.list)) ? prev.list : [];
+
+  // 非倒退发布：本轮实测数比上一版少时，把上一版里「本轮没重新验到」的线路并回来，
+  // 避免一次网络不顺的跑批把好清单冲成两三条。实测到的新线路排在前面。
+  if (list.length && list.length < prevCount) {
+    const fresh = new Set(list.map(r => r.url));
+    const carried = prevList
+      .filter(p => p && typeof p.url === 'string' && /^https?:\/\//i.test(p.url))
+      .filter(p => !fresh.has(p.url))
+      .map(p => ({
+        name: String(p.name || '线路').trim(),
+        url: p.url,
+        type: p.type || 'iframe',
+        playsOn: Array.isArray(p.playsOn) ? p.playsOn : [],
+        fullPlatform: !!p.fullPlatform,
+        fromPrevious: true
+      }));
+    if (carried.length) {
+      const merged = list.concat(carried);
+      // 重新排序：全平台优先 -> 覆盖平台多优先 -> 本轮实测优先
+      merged.sort((a, b) => {
+        if (a.fullPlatform !== b.fullPlatform) return a.fullPlatform ? -1 : 1;
+        if ((b.playsOn || []).length !== (a.playsOn || []).length) return (b.playsOn || []).length - (a.playsOn || []).length;
+        if (!!a.fromPrevious !== !!b.fromPrevious) return a.fromPrevious ? 1 : -1;
+        return 0;
+      });
+      merged.forEach((r, i) => { r.priority = i + 1; });
+      console.log(`[carry] 本轮实测 ${list.length} 条 < 上一版 ${prevCount} 条，并入上一版未重验的 ${carried.length} 条`);
+      list = merged;
+    }
+  }
 
   if (!list.length) {
     console.warn(`[skip] 本轮没有可用线路（来源 ${src.from}），保留上一版 ${prevCount} 条，不覆盖 ${path.basename(OUT)}`);
