@@ -1,143 +1,69 @@
 {
-  "updatedAt": "2026-12-09T04:47:36.443Z",
+  "updatedAt": "2026-12-11T10:08:53.549Z",
   "samples": [
     {
       "platform": "tencent",
-      "url": "https://v.qq.com/x/cover/mzc00200320xf0c/k41035e2y07.html"
+      "url": "https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html"
     },
     {
       "platform": "iqiyi",
-      "url": "https://www.iqiyi.com/v_1fl5vbynu54.html"
-    },
-    {
-      "platform": "youku",
-      "url": "https://v.youku.com/v_show/id_XNjU4NDQ4ODU2OA==.html"
+      "url": "https://www.iqiyi.com/v_12ea763r6pw.html"
     },
     {
       "platform": "mgtv",
-      "url": "https://www.mgtv.com/b/895919/24823980.html"
-    },
-    {
-      "platform": "bilibili",
-      "url": "https://www.bilibili.com/video/BV1ZJjN6QEkd/"
+      "url": "https://www.mgtv.com/h/877914.html"
     }
   ],
-  "count": 10,
+  "count": 4,
+  "fullCount": 0,
+  "partialCount": 4,
+  "fullPlatformTarget": 10,
+  "fullPlatformStandard": [
+    "tencent",
+    "iqiyi",
+    "mgtv"
+  ],
+  "partialTarget": 10,
   "results": [
     {
-      "name": "lxyy解析",
+      "name": "web",
       "type": "iframe",
-      "url": "https://jx.lxyy.club/index.php?url={url}",
+      "url": "https://jiexi.789jiexi.com/?url={url}",
       "verified": true,
       "playsOn": [
-        "bilibili"
-      ]
+        "tencent"
+      ],
+      "fullPlatform": false
     },
     {
-      "name": "aibox解析",
+      "name": "嗷呜",
       "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
+      "url": "https://free.maccms.xyz?url={url}",
       "verified": true,
       "playsOn": [
-        "tencent",
-        "iqiyi",
-        "youku",
-        "mgtv",
-        "bilibili"
-      ]
+        "tencent"
+      ],
+      "fullPlatform": false
     },
     {
-      "name": "45.207.198.92",
+      "name": "3号接口",
       "type": "iframe",
-      "url": "http://45.207.198.92:8899/?url={url}",
+      "url": "https://jx.789jiexi.net:4433/?url={url}",
       "verified": true,
       "playsOn": [
-        "tencent",
-        "mgtv"
-      ]
+        "tencent"
+      ],
+      "fullPlatform": false
     },
     {
-      "name": "maccms",
+      "name": "线路Ⓛ",
       "type": "iframe",
-      "url": "https://free.maccms.xyz/?url={url}",
+      "url": "http://www.wpsseo.cn/jiexi/?jx={url}",
       "verified": true,
       "playsOn": [
-        "iqiyi",
-        "youku"
-      ]
-    },
-    {
-      "name": "77flv",
-      "type": "iframe",
-      "url": "https://jx.77flv.cc/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "youku",
-        "mgtv",
-        "bilibili"
-      ]
-    },
-    {
-      "name": "pouyun",
-      "type": "iframe",
-      "url": "https://www.pouyun.com/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "iqiyi",
-        "bilibili"
-      ]
-    },
-    {
-      "name": "77dpw",
-      "type": "iframe",
-      "url": "https://www.77dpw.vip/88888888/jiexi.html?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "youku"
-      ]
-    },
-    {
-      "name": "luckyblank",
-      "type": "iframe",
-      "url": "http://www.luckyblank.cn/wuxinjx/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "youku",
-        "mgtv",
-        "bilibili"
-      ]
-    },
-    {
-      "name": "aidouer",
-      "type": "iframe",
-      "url": "https://jx.aidouer.net/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "youku",
-        "mgtv",
-        "bilibili"
-      ]
-    },
-    {
-      "name": "bd解析",
-      "type": "iframe",
-      "url": "https://bd.jx.cn/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "bilibili"
-      ]
+        "tencent"
+      ],
+      "fullPlatform": false
     }
-  ],
-  "fullCount": 4,
-  "partialCount": 6,
-  "fullPlatformTarget": 10,
-  "partialTarget": 10
+  ]
 }
