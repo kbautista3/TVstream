@@ -1,9 +1,19 @@
 {
-  "updatedAt": "2026-12-10",
-  "note": "核心三平台真实播放样本；全平台最低标准为腾讯+爱奇艺+芒果",
+  "updatedAt": "2026-12-11",
+  "note": "五平台真实播放样本（腾讯/爱奇艺/优酷/芒果/B站）；每条样本池按平台分组，验证时逐平台尝试，任一命中即算该平台可用。全平台标准=五个平台全部命中。",
   "urls": [
     { "platform": "tencent", "url": "https://v.qq.com/x/cover/mzc002001bk7moh/d4103tgs92z.html" },
+    { "platform": "tencent", "url": "https://v.qq.com/x/cover/mzc002000tqsinr/q4103diqvfg.html" },
+
     { "platform": "iqiyi", "url": "https://www.iqiyi.com/v_12ea763r6pw.html" },
-    { "platform": "mgtv", "url": "https://www.mgtv.com/h/877914.html" }
+    { "platform": "iqiyi", "url": "https://www.iqiyi.com/v_1ewmjgivkm4.html" },
+
+    { "platform": "youku", "url": "https://v.youku.com/v_show/id_XNjU4NDQ4ODU2OA==.html" },
+
+    { "platform": "mgtv", "url": "https://www.mgtv.com/h/877914.html" },
+    { "platform": "mgtv", "url": "https://www.mgtv.com/b/918293/24878519.html" },
+
+    { "platform": "bilibili", "url": "https://www.bilibili.com/video/BV1QACjz4E6n" },
+    { "platform": "bilibili", "url": "https://www.bilibili.com/video/BV1GJ411x7h7" }
   ]
 }
