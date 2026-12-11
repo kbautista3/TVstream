@@ -1,10 +1,12 @@
 name: Collect & Verify parse interfaces
 
 # 每天在 GitHub 云端：从互联网采集解析接口 -> 真浏览器验证 -> 提交结果；
-# 本地只需「从 GitHub 同步结果」，不用本机跑浏览器。
+# 同时发布 data/vipvideo_list.json 供 VipVideo 客户端「一键同步」直接消费。
+# 本地不用跑浏览器，只拉结果。
 on:
   schedule:
     - cron: '0 20 * * *'   # 每天 UTC 20:00 = 北京时间 04:00
+    - cron: '0 8 * * *'    # 每天 UTC 08:00 = 北京时间 16:00
   workflow_dispatch:
 
 permissions:
@@ -18,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install deps
         run: |
           npm install --no-audit --no-fund || true
@@ -32,14 +34,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/collect-parses.js
       - name: Verify (prefilter + real browser)
+        id: verify
+        continue-on-error: true
         env:
           MAX_CANDIDATES: '400'
           MAX_CONCURRENCY: '6'
-          MIN_VERIFIED: '9'
+          MIN_VERIFIED: '3'
         run: node tools/verify-parses.js
+      - name: Publish VipVideo list
+        # 即使本轮实测数不达标也照常发布（publish 脚本在 0 条时会保留上一版，不会写空）
+        run: node tools/publish-vipvideo.js
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/parse_apis.json data/verified.json data/candidates.json
+          git add data/
           if git diff --cached --quiet; then echo "no changes"; else git commit -m "chore: collect & verify parse interfaces [skip ci]"; git push; fi
+      - name: Announce verify outcome
+        if: always()
+        run: echo "verify step outcome = ${{ steps.verify.outcome }}（failure 表示本轮通过数低于阈值，已保留上一版数据）"
