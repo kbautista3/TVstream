@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-12T01:55:27.587Z",
-  "sourceUpdatedAt": "2026-12-12T01:55:27.547Z",
+  "updatedAt": "2026-12-12T10:57:14.082Z",
+  "sourceUpdatedAt": "2026-12-12T10:57:14.028Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 13,
@@ -62,18 +62,6 @@
     },
     {
       "name": "web",
-      "url": "http://45.207.198.92:8899/?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "mgtv"
-      ],
-      "fullPlatform": false,
-      "priority": 4
-    },
-    {
-      "name": "web",
       "url": "https://jiexi.789jiexi.com/?url=",
       "type": "iframe",
       "playsOn": [
@@ -83,7 +71,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 5
+      "priority": 4
     },
     {
       "name": "77dpw",
@@ -96,19 +84,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 6
-    },
-    {
-      "name": "嗷呜",
-      "url": "https://free.maccms.xyz?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "fromPrevious": true,
-      "priority": 7
+      "priority": 5
     },
     {
       "name": "maccms",
@@ -120,7 +96,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 8
+      "priority": 6
     },
     {
       "name": "pouyun",
@@ -132,6 +108,26 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
+      "priority": 7
+    },
+    {
+      "name": "web",
+      "url": "http://45.207.198.92:8899/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "mgtv"
+      ],
+      "fullPlatform": false,
+      "priority": 8
+    },
+    {
+      "name": "嗷呜",
+      "url": "https://free.maccms.xyz?url=",
+      "type": "iframe",
+      "playsOn": [
+        "tencent"
+      ],
+      "fullPlatform": false,
       "priority": 9
     },
     {
@@ -142,6 +138,7 @@
         "tencent"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 10
     },
     {

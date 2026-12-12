@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T01:55:27.547Z",
+  "updatedAt": "2026-12-12T10:57:14.028Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,16 +39,16 @@
     }
   ],
   "coverage": {
-    "tencent": 6,
-    "iqiyi": 2,
+    "tencent": 5,
+    "iqiyi": 0,
     "youku": 1,
-    "mgtv": 2,
-    "bilibili": 1
+    "mgtv": 1,
+    "bilibili": 0
   },
   "count": 6,
   "fullCount": 0,
-  "wideCount": 2,
-  "partialCount": 4,
+  "wideCount": 0,
+  "partialCount": 6,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -63,26 +63,10 @@
       "url": "http://45.207.198.92:8899/?url={url}",
       "verified": true,
       "playsOn": [
-        "tencent",
-        "iqiyi",
         "mgtv"
       ],
       "fullPlatform": false,
-      "platforms": 3
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "mgtv",
-        "bilibili"
-      ],
-      "fullPlatform": false,
-      "platforms": 4
+      "platforms": 1
     },
     {
       "name": "web",
@@ -107,9 +91,9 @@
       "platforms": 1
     },
     {
-      "name": "3号接口",
+      "name": "web",
       "type": "iframe",
-      "url": "https://jx.789jiexi.net:4433/?url={url}",
+      "url": "https://art.txnp.cn/?url={url}",
       "verified": true,
       "playsOn": [
         "tencent"
@@ -120,7 +104,7 @@
     {
       "name": "web",
       "type": "iframe",
-      "url": "https://art.txnp.cn/?url={url}",
+      "url": "https://free.maccms.xyz/?url={url}",
       "verified": true,
       "playsOn": [
         "tencent",
@@ -128,6 +112,17 @@
       ],
       "fullPlatform": false,
       "platforms": 2
+    },
+    {
+      "name": "嗷呜",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz?url={url}",
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "fullPlatform": false,
+      "platforms": 1
     }
   ]
 }

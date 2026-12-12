@@ -8,30 +8,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
-        "iqiyi",
         "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1797040527546,
+      "lastCheck": 1797073034026,
       "priority": 1
-    },
-    {
-      "id": "auto_x5ehos",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "mgtv",
-        "bilibili"
-      ],
-      "platforms": [],
-      "lastCheck": 1797040527546,
-      "priority": 2
     },
     {
       "id": "auto_gua2kb",
@@ -44,8 +25,8 @@
         "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1797040527546,
-      "priority": 3
+      "lastCheck": 1797073034026,
+      "priority": 2
     },
     {
       "id": "auto_cv4dzz",
@@ -58,22 +39,8 @@
         "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1797040527546,
-      "priority": 4
-    },
-    {
-      "id": "auto_kcdbfv",
-      "name": "3号接口",
-      "type": "iframe",
-      "url": "https://jx.789jiexi.net:4433/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent"
-      ],
-      "platforms": [],
-      "lastCheck": 1797040527546,
-      "priority": 5
+      "lastCheck": 1797073034026,
+      "priority": 3
     },
     {
       "id": "auto_n27mvs",
@@ -83,11 +50,39 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797073034026,
+      "priority": 4
+    },
+    {
+      "id": "auto_fmvbix",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
         "tencent",
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797040527546,
+      "lastCheck": 1797073034027,
+      "priority": 5
+    },
+    {
+      "id": "auto_l9e7tu",
+      "name": "嗷呜",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797073034027,
       "priority": 6
     }
   ]
