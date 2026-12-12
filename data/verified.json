@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T12:49:52.398Z",
+  "updatedAt": "2026-12-12T01:55:27.547Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,16 +39,16 @@
     }
   ],
   "coverage": {
-    "tencent": 3,
+    "tencent": 6,
     "iqiyi": 2,
-    "youku": 5,
-    "mgtv": 4,
-    "bilibili": 0
+    "youku": 1,
+    "mgtv": 2,
+    "bilibili": 1
   },
-  "count": 7,
+  "count": 6,
   "fullCount": 0,
   "wideCount": 2,
-  "partialCount": 5,
+  "partialCount": 4,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -60,75 +60,15 @@
     {
       "name": "web",
       "type": "iframe",
-      "url": "https://jiexi.789jiexi.com/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "iqiyi",
-        "youku",
-        "mgtv"
-      ],
-      "fullPlatform": false,
-      "platforms": 3
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://www.jiexila.com/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "iqiyi",
-        "youku",
-        "mgtv"
-      ],
-      "fullPlatform": false,
-      "platforms": 3
-    },
-    {
-      "name": "嗷呜",
-      "type": "iframe",
-      "url": "https://free.maccms.xyz?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "platforms": 2
-    },
-    {
-      "name": "3号接口",
-      "type": "iframe",
-      "url": "https://jx.789jiexi.net:4433/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "mgtv"
-      ],
-      "fullPlatform": false,
-      "platforms": 1
-    },
-    {
-      "name": "web",
-      "type": "iframe",
       "url": "http://45.207.198.92:8899/?url={url}",
       "verified": true,
       "playsOn": [
-        "youku",
+        "tencent",
+        "iqiyi",
         "mgtv"
       ],
       "fullPlatform": false,
-      "platforms": 2
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://free.maccms.xyz/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "platforms": 2
+      "platforms": 3
     },
     {
       "name": "web",
@@ -136,10 +76,58 @@
       "url": "https://aibox.eu.org/?url={url}",
       "verified": true,
       "playsOn": [
+        "tencent",
+        "iqiyi",
+        "mgtv",
+        "bilibili"
+      ],
+      "fullPlatform": false,
+      "platforms": 4
+    },
+    {
+      "name": "web",
+      "type": "iframe",
+      "url": "https://jiexi.789jiexi.com/?url={url}",
+      "verified": true,
+      "playsOn": [
         "tencent"
       ],
       "fullPlatform": false,
       "platforms": 1
+    },
+    {
+      "name": "web",
+      "type": "iframe",
+      "url": "https://www.jiexila.com/?url={url}",
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "fullPlatform": false,
+      "platforms": 1
+    },
+    {
+      "name": "3号接口",
+      "type": "iframe",
+      "url": "https://jx.789jiexi.net:4433/?url={url}",
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "fullPlatform": false,
+      "platforms": 1
+    },
+    {
+      "name": "web",
+      "type": "iframe",
+      "url": "https://art.txnp.cn/?url={url}",
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "fullPlatform": false,
+      "platforms": 2
     }
   ]
 }

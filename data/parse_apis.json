@@ -1,67 +1,6 @@
 {
   "parseApis": [
     {
-      "id": "auto_gua2kb",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://jiexi.789jiexi.com/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "iqiyi",
-        "youku",
-        "mgtv"
-      ],
-      "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 1
-    },
-    {
-      "id": "auto_cv4dzz",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://www.jiexila.com/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "iqiyi",
-        "youku",
-        "mgtv"
-      ],
-      "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 2
-    },
-    {
-      "id": "auto_gju32p",
-      "name": "嗷呜",
-      "type": "iframe",
-      "url": "https://free.maccms.xyz?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 3
-    },
-    {
-      "id": "auto_kcdbfv",
-      "name": "3号接口",
-      "type": "iframe",
-      "url": "https://jx.789jiexi.net:4433/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "mgtv"
-      ],
-      "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 4
-    },
-    {
       "id": "auto_knvm52",
       "name": "web",
       "type": "iframe",
@@ -69,27 +8,13 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "youku",
+        "tencent",
+        "iqiyi",
         "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 5
-    },
-    {
-      "id": "auto_7ak8sg",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://free.maccms.xyz/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 6
+      "lastCheck": 1797040527546,
+      "priority": 1
     },
     {
       "id": "auto_x5ehos",
@@ -99,11 +24,71 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
+        "tencent",
+        "iqiyi",
+        "mgtv",
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1797040527546,
+      "priority": 2
+    },
+    {
+      "id": "auto_gua2kb",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://jiexi.789jiexi.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
         "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1796993392397,
-      "priority": 7
+      "lastCheck": 1797040527546,
+      "priority": 3
+    },
+    {
+      "id": "auto_cv4dzz",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://www.jiexila.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797040527546,
+      "priority": 4
+    },
+    {
+      "id": "auto_kcdbfv",
+      "name": "3号接口",
+      "type": "iframe",
+      "url": "https://jx.789jiexi.net:4433/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797040527546,
+      "priority": 5
+    },
+    {
+      "id": "auto_n27mvs",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://art.txnp.cn/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "platforms": [],
+      "lastCheck": 1797040527546,
+      "priority": 6
     }
   ]
 }
