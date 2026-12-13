@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T00:25:03.526Z",
+  "updatedAt": "2026-12-13T08:54:16.431Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,16 +39,16 @@
     }
   ],
   "coverage": {
-    "tencent": 6,
+    "tencent": 2,
     "iqiyi": 0,
-    "youku": 5,
+    "youku": 3,
     "mgtv": 1,
     "bilibili": 0
   },
-  "count": 6,
+  "count": 4,
   "fullCount": 0,
   "wideCount": 0,
-  "partialCount": 6,
+  "partialCount": 4,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -63,23 +63,10 @@
       "url": "http://45.207.198.92:8899/?url={url}",
       "verified": true,
       "playsOn": [
-        "tencent",
         "mgtv"
       ],
       "fullPlatform": false,
-      "platforms": 2
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://jiexi.789jiexi.com/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "platforms": 2
+      "platforms": 1
     },
     {
       "name": "web",
@@ -87,23 +74,10 @@
       "url": "https://www.jiexila.com/?url={url}",
       "verified": true,
       "playsOn": [
-        "tencent",
         "youku"
       ],
       "fullPlatform": false,
-      "platforms": 2
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://art.txnp.cn/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "platforms": 2
+      "platforms": 1
     },
     {
       "name": "web",

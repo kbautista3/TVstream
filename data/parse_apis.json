@@ -8,27 +8,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
         "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1797121503525,
+      "lastCheck": 1797152056430,
       "priority": 1
-    },
-    {
-      "id": "auto_gua2kb",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://jiexi.789jiexi.com/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1797121503525,
-      "priority": 2
     },
     {
       "id": "auto_cv4dzz",
@@ -38,27 +22,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797121503525,
-      "priority": 3
-    },
-    {
-      "id": "auto_n27mvs",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://art.txnp.cn/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1797121503525,
-      "priority": 4
+      "lastCheck": 1797152056430,
+      "priority": 2
     },
     {
       "id": "auto_fmvbix",
@@ -72,8 +40,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797121503525,
-      "priority": 5
+      "lastCheck": 1797152056430,
+      "priority": 3
     },
     {
       "id": "auto_l9e7tu",
@@ -87,8 +55,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797121503525,
-      "priority": 6
+      "lastCheck": 1797152056430,
+      "priority": 4
     }
   ]
 }
