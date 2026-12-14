@@ -8,27 +8,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
-        "mgtv"
+        "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1797206950352,
+      "lastCheck": 1797240388697,
       "priority": 1
-    },
-    {
-      "id": "auto_cv4dzz",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://www.jiexila.com/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1797206950352,
-      "priority": 2
     },
     {
       "id": "auto_fmvbix",
@@ -42,8 +26,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797206950352,
-      "priority": 3
+      "lastCheck": 1797240388697,
+      "priority": 2
     },
     {
       "id": "auto_l9e7tu",
@@ -57,52 +41,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797206950352,
-      "priority": 4
-    },
-    {
-      "id": "auto_e93wng",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://art.txnp.cn/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent"
-      ],
-      "platforms": [],
-      "lastCheck": 1797206950352,
-      "priority": 5
-    },
-    {
-      "id": "auto_em8t8x",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://bfq.txnp.cn/excessive?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1797206950352,
-      "priority": 6
-    },
-    {
-      "id": "auto_fb5wql",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://jiexi.789jiexi.com/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1797206950352,
-      "priority": 7
+      "lastCheck": 1797240388697,
+      "priority": 3
     }
   ]
 }
