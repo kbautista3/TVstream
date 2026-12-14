@@ -8,10 +8,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
+        "tencent",
         "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1797152056430,
+      "lastCheck": 1797206950352,
       "priority": 1
     },
     {
@@ -22,10 +23,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
+        "tencent",
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797152056430,
+      "lastCheck": 1797206950352,
       "priority": 2
     },
     {
@@ -40,7 +42,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797152056430,
+      "lastCheck": 1797206950352,
       "priority": 3
     },
     {
@@ -55,8 +57,52 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797152056430,
+      "lastCheck": 1797206950352,
       "priority": 4
+    },
+    {
+      "id": "auto_e93wng",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://art.txnp.cn/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797206950352,
+      "priority": 5
+    },
+    {
+      "id": "auto_em8t8x",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://bfq.txnp.cn/excessive?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "platforms": [],
+      "lastCheck": 1797206950352,
+      "priority": 6
+    },
+    {
+      "id": "auto_fb5wql",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://jiexi.789jiexi.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "platforms": [],
+      "lastCheck": 1797206950352,
+      "priority": 7
     }
   ]
 }
