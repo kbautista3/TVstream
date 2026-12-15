@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-15T05:21:13.869Z",
-  "sourceUpdatedAt": "2026-12-15T05:21:13.804Z",
+  "updatedAt": "2026-12-15T15:28:25.640Z",
+  "sourceUpdatedAt": "2026-12-15T15:28:25.602Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 13,
@@ -87,6 +87,17 @@
       "priority": 5
     },
     {
+      "name": "web",
+      "url": "http://45.207.198.92:8899/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "youku",
+        "mgtv"
+      ],
+      "fullPlatform": false,
+      "priority": 6
+    },
+    {
       "name": "嗷呜",
       "url": "https://free.maccms.xyz?url=",
       "type": "iframe",
@@ -95,7 +106,7 @@
         "youku"
       ],
       "fullPlatform": false,
-      "priority": 6
+      "priority": 7
     },
     {
       "name": "maccms",
@@ -107,7 +118,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 7
+      "priority": 8
     },
     {
       "name": "pouyun",
@@ -119,16 +130,6 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 8
-    },
-    {
-      "name": "web",
-      "url": "http://45.207.198.92:8899/?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent"
-      ],
-      "fullPlatform": false,
       "priority": 9
     },
     {
