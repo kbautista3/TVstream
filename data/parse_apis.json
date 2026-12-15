@@ -11,7 +11,7 @@
         "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1797240388697,
+      "lastCheck": 1797312073803,
       "priority": 1
     },
     {
@@ -26,7 +26,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797240388697,
+      "lastCheck": 1797312073803,
       "priority": 2
     },
     {
@@ -41,8 +41,37 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797240388697,
+      "lastCheck": 1797312073803,
       "priority": 3
+    },
+    {
+      "id": "auto_67bjjt",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://www.jiexila.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "youku",
+        "mgtv"
+      ],
+      "platforms": [],
+      "lastCheck": 1797312073803,
+      "priority": 4
+    },
+    {
+      "id": "auto_a7oxhw",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://jiexi.789jiexi.com/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "mgtv"
+      ],
+      "platforms": [],
+      "lastCheck": 1797312073803,
+      "priority": 5
     }
   ]
 }
