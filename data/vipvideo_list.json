@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-15T15:28:25.640Z",
-  "sourceUpdatedAt": "2026-12-15T15:28:25.602Z",
+  "updatedAt": "2026-12-16T04:10:26.173Z",
+  "sourceUpdatedAt": "2026-12-16T04:10:26.126Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 13,
@@ -88,11 +88,11 @@
     },
     {
       "name": "web",
-      "url": "http://45.207.198.92:8899/?url=",
+      "url": "https://free.maccms.xyz/?url=",
       "type": "iframe",
       "playsOn": [
-        "youku",
-        "mgtv"
+        "tencent",
+        "youku"
       ],
       "fullPlatform": false,
       "priority": 6
@@ -109,12 +109,12 @@
       "priority": 7
     },
     {
-      "name": "maccms",
-      "url": "https://free.maccms.xyz/?url=",
+      "name": "web",
+      "url": "http://45.207.198.92:8899/?url=",
       "type": "iframe",
       "playsOn": [
-        "iqiyi",
-        "youku"
+        "youku",
+        "mgtv"
       ],
       "fullPlatform": false,
       "fromPrevious": true,

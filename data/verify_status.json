@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "at": "2026-12-15T15:28:25.601Z",
-  "candidates": 485,
-  "prefilterPassed": 106,
+  "at": "2026-12-16T04:10:26.125Z",
+  "candidates": 577,
+  "prefilterPassed": 119,
   "tested": 80,
-  "verifiedAll": 5,
+  "verifiedAll": 4,
   "full": 0,
   "wide": 0,
-  "partial": 5,
-  "selected": 5,
+  "partial": 4,
+  "selected": 4,
   "minRequired": 3,
   "samples": [
     {
@@ -52,8 +52,8 @@
   "coverage": {
     "tencent": 2,
     "iqiyi": 0,
-    "youku": 5,
-    "mgtv": 1,
+    "youku": 4,
+    "mgtv": 0,
     "bilibili": 0
   }
 }

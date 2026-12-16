@@ -1,21 +1,6 @@
 {
   "parseApis": [
     {
-      "id": "auto_knvm52",
-      "name": "web",
-      "type": "iframe",
-      "url": "http://45.207.198.92:8899/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "youku",
-        "mgtv"
-      ],
-      "platforms": [],
-      "lastCheck": 1797348505601,
-      "priority": 1
-    },
-    {
       "id": "auto_fmvbix",
       "name": "web",
       "type": "iframe",
@@ -27,8 +12,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797348505601,
-      "priority": 2
+      "lastCheck": 1797394226125,
+      "priority": 1
     },
     {
       "id": "auto_l9e7tu",
@@ -42,8 +27,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797348505601,
-      "priority": 3
+      "lastCheck": 1797394226125,
+      "priority": 2
     },
     {
       "id": "auto_67bjjt",
@@ -56,8 +41,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797348505601,
-      "priority": 4
+      "lastCheck": 1797394226125,
+      "priority": 3
     },
     {
       "id": "auto_a7oxhw",
@@ -70,8 +55,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797348505601,
-      "priority": 5
+      "lastCheck": 1797394226125,
+      "priority": 4
     }
   ]
 }
