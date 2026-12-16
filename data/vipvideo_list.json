@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-16T09:39:38.971Z",
-  "sourceUpdatedAt": "2026-12-16T09:39:38.918Z",
+  "updatedAt": "2026-12-16T19:21:31.660Z",
+  "sourceUpdatedAt": "2026-12-16T19:21:31.607Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 13,
@@ -62,6 +62,30 @@
     },
     {
       "name": "web",
+      "url": "https://free.maccms.xyz/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "tencent",
+        "youku",
+        "bilibili"
+      ],
+      "fullPlatform": false,
+      "priority": 4
+    },
+    {
+      "name": "嗷呜",
+      "url": "https://free.maccms.xyz?url=",
+      "type": "iframe",
+      "playsOn": [
+        "tencent",
+        "youku",
+        "bilibili"
+      ],
+      "fullPlatform": false,
+      "priority": 5
+    },
+    {
+      "name": "web",
       "url": "https://jiexi.789jiexi.com/?url=",
       "type": "iframe",
       "playsOn": [
@@ -71,7 +95,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 4
+      "priority": 6
     },
     {
       "name": "77dpw",
@@ -84,28 +108,6 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 5
-    },
-    {
-      "name": "web",
-      "url": "https://free.maccms.xyz/?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "priority": 6
-    },
-    {
-      "name": "嗷呜",
-      "url": "https://free.maccms.xyz?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
       "priority": 7
     },
     {
