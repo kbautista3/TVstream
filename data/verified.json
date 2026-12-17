@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:26:52.186Z",
+  "updatedAt": "2026-12-17T23:49:51.145Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,16 +39,16 @@
     }
   ],
   "coverage": {
-    "tencent": 5,
+    "tencent": 2,
     "iqiyi": 0,
     "youku": 4,
     "mgtv": 0,
     "bilibili": 1
   },
-  "count": 8,
+  "count": 5,
   "fullCount": 0,
   "wideCount": 0,
-  "partialCount": 8,
+  "partialCount": 5,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -110,39 +110,6 @@
       "verified": true,
       "playsOn": [
         "bilibili"
-      ],
-      "fullPlatform": false,
-      "platforms": 1
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://art.txnp.cn/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent"
-      ],
-      "fullPlatform": false,
-      "platforms": 1
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://bfq.txnp.cn/excessive?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent"
-      ],
-      "fullPlatform": false,
-      "platforms": 1
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://bfq.txnp.cn/player?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent"
       ],
       "fullPlatform": false,
       "platforms": 1
