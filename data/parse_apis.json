@@ -9,11 +9,10 @@
       "verified": true,
       "playsOn": [
         "tencent",
-        "youku",
-        "bilibili"
+        "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797448891606,
+      "lastCheck": 1797472204158,
       "priority": 1
     },
     {
@@ -25,11 +24,10 @@
       "verified": true,
       "playsOn": [
         "tencent",
-        "youku",
-        "bilibili"
+        "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797448891606,
+      "lastCheck": 1797472204158,
       "priority": 2
     },
     {
@@ -44,7 +42,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797448891606,
+      "lastCheck": 1797472204158,
       "priority": 3
     },
     {
@@ -59,8 +57,23 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797448891606,
+      "lastCheck": 1797472204158,
       "priority": 4
+    },
+    {
+      "id": "auto_aexj6y",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://aibox.eu.org/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1797472204158,
+      "priority": 5
     }
   ]
 }
