@@ -12,7 +12,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797472204158,
+      "lastCheck": 1797521212185,
       "priority": 1
     },
     {
@@ -27,7 +27,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797472204158,
+      "lastCheck": 1797521212185,
       "priority": 2
     },
     {
@@ -38,11 +38,10 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797472204158,
+      "lastCheck": 1797521212185,
       "priority": 3
     },
     {
@@ -53,11 +52,10 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797472204158,
+      "lastCheck": 1797521212185,
       "priority": 4
     },
     {
@@ -68,12 +66,53 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
         "bilibili"
       ],
       "platforms": [],
-      "lastCheck": 1797472204158,
+      "lastCheck": 1797521212185,
       "priority": 5
+    },
+    {
+      "id": "auto_8mxasc",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://art.txnp.cn/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797521212185,
+      "priority": 6
+    },
+    {
+      "id": "auto_yvxgv8",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://bfq.txnp.cn/excessive?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797521212185,
+      "priority": 7
+    },
+    {
+      "id": "auto_w8btb5",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://bfq.txnp.cn/player?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797521212185,
+      "priority": 8
     }
   ]
 }

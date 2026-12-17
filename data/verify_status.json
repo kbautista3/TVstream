@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "at": "2026-12-17T01:50:04.158Z",
-  "candidates": 480,
-  "prefilterPassed": 101,
+  "at": "2026-12-17T15:26:52.185Z",
+  "candidates": 534,
+  "prefilterPassed": 105,
   "tested": 80,
-  "verifiedAll": 5,
+  "verifiedAll": 8,
   "full": 0,
   "wide": 0,
-  "partial": 5,
-  "selected": 5,
+  "partial": 8,
+  "selected": 8,
   "minRequired": 3,
   "samples": [
     {
