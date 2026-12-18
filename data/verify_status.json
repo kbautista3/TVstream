@@ -1,14 +1,14 @@
 {
   "ok": true,
-  "at": "2026-12-17T23:49:51.144Z",
-  "candidates": 524,
-  "prefilterPassed": 105,
+  "at": "2026-12-18T15:23:29.454Z",
+  "candidates": 539,
+  "prefilterPassed": 109,
   "tested": 80,
-  "verifiedAll": 5,
+  "verifiedAll": 4,
   "full": 0,
   "wide": 0,
-  "partial": 5,
-  "selected": 5,
+  "partial": 4,
+  "selected": 4,
   "minRequired": 3,
   "samples": [
     {
@@ -54,6 +54,6 @@
     "iqiyi": 0,
     "youku": 4,
     "mgtv": 0,
-    "bilibili": 1
+    "bilibili": 0
   }
 }

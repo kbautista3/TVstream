@@ -12,7 +12,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797551391144,
+      "lastCheck": 1797607409454,
       "priority": 1
     },
     {
@@ -27,7 +27,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797551391144,
+      "lastCheck": 1797607409454,
       "priority": 2
     },
     {
@@ -41,7 +41,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797551391144,
+      "lastCheck": 1797607409454,
       "priority": 3
     },
     {
@@ -55,22 +55,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797551391144,
+      "lastCheck": 1797607409454,
       "priority": 4
-    },
-    {
-      "id": "auto_aexj6y",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "bilibili"
-      ],
-      "platforms": [],
-      "lastCheck": 1797551391144,
-      "priority": 5
     }
   ]
 }
