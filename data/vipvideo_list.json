@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-19T14:29:25.732Z",
-  "sourceUpdatedAt": "2026-12-18T15:23:29.454Z",
+  "updatedAt": "2026-12-19T23:14:16.319Z",
+  "sourceUpdatedAt": "2026-12-19T23:14:16.276Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
-  "count": 13,
+  "count": 14,
   "fullCount": 3,
-  "partialCount": 10,
+  "partialCount": 11,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -95,6 +95,7 @@
         "youku"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 6
     },
     {
@@ -106,6 +107,7 @@
         "youku"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 7
     },
     {
@@ -133,6 +135,16 @@
       "priority": 9
     },
     {
+      "name": "web",
+      "url": "https://www.jiexila.com/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "youku"
+      ],
+      "fullPlatform": false,
+      "priority": 10
+    },
+    {
       "name": "3号接口",
       "url": "https://jx.789jiexi.net:4433/?url=",
       "type": "iframe",
@@ -141,7 +153,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 10
+      "priority": 11
     },
     {
       "name": "线路Ⓛ",
@@ -152,7 +164,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 11
+      "priority": 12
     },
     {
       "name": "lxyy解析",
@@ -163,7 +175,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 12
+      "priority": 13
     },
     {
       "name": "bd解析",
@@ -174,7 +186,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 13
+      "priority": 14
     }
   ]
 }

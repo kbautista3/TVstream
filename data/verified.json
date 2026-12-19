@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:23:29.454Z",
+  "updatedAt": "2026-12-19T23:14:16.276Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,16 +39,16 @@
     }
   ],
   "coverage": {
-    "tencent": 2,
+    "tencent": 1,
     "iqiyi": 0,
-    "youku": 4,
-    "mgtv": 0,
+    "youku": 2,
+    "mgtv": 1,
     "bilibili": 0
   },
-  "count": 4,
+  "count": 3,
   "fullCount": 0,
   "wideCount": 0,
-  "partialCount": 4,
+  "partialCount": 3,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -57,30 +57,6 @@
     "bilibili"
   ],
   "results": [
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://free.maccms.xyz/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "platforms": 2
-    },
-    {
-      "name": "嗷呜",
-      "type": "iframe",
-      "url": "https://free.maccms.xyz?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "youku"
-      ],
-      "fullPlatform": false,
-      "platforms": 2
-    },
     {
       "name": "web",
       "type": "iframe",
@@ -102,6 +78,18 @@
       ],
       "fullPlatform": false,
       "platforms": 1
+    },
+    {
+      "name": "web",
+      "type": "iframe",
+      "url": "https://aibox.eu.org/?url={url}",
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "mgtv"
+      ],
+      "fullPlatform": false,
+      "platforms": 2
     }
   ]
 }
