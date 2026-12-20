@@ -1,6 +1,22 @@
 {
   "parseApis": [
     {
+      "id": "auto_32ylii",
+      "name": "嗷呜",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku",
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1797778032998,
+      "priority": 1
+    },
+    {
       "id": "auto_67bjjt",
       "name": "web",
       "type": "iframe",
@@ -11,8 +27,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797722056275,
-      "priority": 1
+      "lastCheck": 1797778032998,
+      "priority": 2
     },
     {
       "id": "auto_a7oxhw",
@@ -25,8 +41,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797722056275,
-      "priority": 2
+      "lastCheck": 1797778032998,
+      "priority": 3
     },
     {
       "id": "auto_hnzufg",
@@ -36,12 +52,25 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
-        "mgtv"
+        "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1797722056275,
-      "priority": 3
+      "lastCheck": 1797778032998,
+      "priority": 4
+    },
+    {
+      "id": "auto_k60u7y",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1797778032998,
+      "priority": 5
     }
   ]
 }
