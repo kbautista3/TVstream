@@ -13,7 +13,7 @@
         "bilibili"
       ],
       "platforms": [],
-      "lastCheck": 1797778032998,
+      "lastCheck": 1797809390153,
       "priority": 1
     },
     {
@@ -27,7 +27,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797778032998,
+      "lastCheck": 1797809390153,
       "priority": 2
     },
     {
@@ -41,22 +41,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797778032998,
+      "lastCheck": 1797809390153,
       "priority": 3
-    },
-    {
-      "id": "auto_hnzufg",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "tencent"
-      ],
-      "platforms": [],
-      "lastCheck": 1797778032998,
-      "priority": 4
     },
     {
       "id": "auto_k60u7y",
@@ -66,10 +52,25 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "bilibili"
+        "tencent",
+        "youku"
       ],
       "platforms": [],
-      "lastCheck": 1797778032998,
+      "lastCheck": 1797809390153,
+      "priority": 4
+    },
+    {
+      "id": "auto_b04362",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://art.txnp.cn/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1797809390153,
       "priority": 5
     }
   ]
