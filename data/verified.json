@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:29:50.154Z",
+  "updatedAt": "2026-12-21T18:18:48.336Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,15 +39,15 @@
     }
   ],
   "coverage": {
-    "tencent": 3,
+    "tencent": 2,
     "iqiyi": 0,
     "youku": 4,
     "mgtv": 0,
-    "bilibili": 1
+    "bilibili": 0
   },
-  "count": 5,
+  "count": 4,
   "fullCount": 0,
-  "wideCount": 1,
+  "wideCount": 0,
   "partialCount": 4,
   "fullPlatformStandard": [
     "tencent",
@@ -64,11 +64,10 @@
       "verified": true,
       "playsOn": [
         "tencent",
-        "youku",
-        "bilibili"
+        "youku"
       ],
       "fullPlatform": false,
-      "platforms": 3
+      "platforms": 2
     },
     {
       "name": "web",
@@ -103,17 +102,6 @@
       ],
       "fullPlatform": false,
       "platforms": 2
-    },
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://art.txnp.cn/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent"
-      ],
-      "fullPlatform": false,
-      "platforms": 1
     }
   ]
 }
