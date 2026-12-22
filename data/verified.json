@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T18:18:48.336Z",
+  "updatedAt": "2026-12-22T16:14:56.762Z",
   "samples": [
     {
       "platform": "tencent",
@@ -42,13 +42,13 @@
     "tencent": 2,
     "iqiyi": 0,
     "youku": 4,
-    "mgtv": 0,
+    "mgtv": 1,
     "bilibili": 0
   },
-  "count": 4,
+  "count": 5,
   "fullCount": 0,
   "wideCount": 0,
-  "partialCount": 4,
+  "partialCount": 5,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -102,6 +102,17 @@
       ],
       "fullPlatform": false,
       "platforms": 2
+    },
+    {
+      "name": "web",
+      "type": "iframe",
+      "url": "http://45.207.198.92:8899/?url={url}",
+      "verified": true,
+      "playsOn": [
+        "mgtv"
+      ],
+      "fullPlatform": false,
+      "platforms": 1
     }
   ]
 }
