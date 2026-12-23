@@ -1,13 +1,13 @@
 {
   "ok": true,
-  "at": "2026-12-23T00:39:06.034Z",
-  "candidates": 473,
-  "prefilterPassed": 122,
+  "at": "2026-12-23T16:13:52.108Z",
+  "candidates": 556,
+  "prefilterPassed": 116,
   "tested": 80,
   "verifiedAll": 5,
   "full": 0,
-  "wide": 0,
-  "partial": 5,
+  "wide": 1,
+  "partial": 4,
   "selected": 5,
   "minRequired": 3,
   "samples": [
@@ -53,7 +53,7 @@
     "tencent": 3,
     "iqiyi": 0,
     "youku": 4,
-    "mgtv": 0,
-    "bilibili": 0
+    "mgtv": 1,
+    "bilibili": 1
   }
 }
