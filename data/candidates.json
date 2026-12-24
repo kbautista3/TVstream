@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T23:56:19.445Z",
-  "count": 488,
+  "updatedAt": "2026-12-24T15:34:40.870Z",
+  "count": 502,
   "candidates": [
     {
       "name": "公众号：肥猫宝贝",
@@ -1459,40 +1459,120 @@
       "url": "http://jk.ys.ylxzz.cn/jx/?url={url}"
     },
     {
-      "name": "巧技解析",
-      "url": "https://zy.qiaoji8.com/neibu.php?url={url}"
+      "name": "飞云🌾",
+      "url": "http://122.228.84.103:7777/api/?key=EauMlPIBC3spoYGaOB&url={url}"
     },
     {
-      "name": "巧技二",
-      "url": "https://zy.qiaoji8.com/gouzi.php?url={url}"
+      "name": "赞赞🌾",
+      "url": "http://121.62.61.51:6888/api/?key=qy9VEMeeqwl3nI4gvA&url={url}"
     },
     {
-      "name": "解析1",
-      "url": "https://www.mpanso.com/muou/qilin.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://hlsztemgsplive.miguvideo.com:8080/migu/kailu/jxwshd/50/20190820/index.m3u8?msisdn=20261224060246fd460f687cc14518a2e2c4043dddfe98&mdspid=&spid=600633&netType=0&sid=5910021492&pid=2028597139&timestamp=20261224060246&Channel_ID=0116_2600000900-99000-201600010010027&ProgramID=783847495&ParentNodeID=-99&assertID=5910021492&client_ip=218.28.233.106&SecurityKey=20261224060246&promotionId=&mvid=5900004351&mcid=500020&playurlVersion=WX-A1-9.12.1-RELEASE&userid=&jmhm=&videocodec=h264&appCode=miguvideo_android&bean=mgspad&tid=android&conFee=0&encrypt=2eb2b26c50681d2e41d102c23bdffd4d&url={url}"
-    },
-    {
-      "name": "自建解析(NAS直连)",
-      "url": "http://192.168.1.194:8105/parse?url={url}"
+      "name": "米饭🌾",
+      "url": "https://jx.yangtu.top/?url={url}"
     },
     {
       "name": "web",
-      "url": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod{url}"
+      "url": "https://hhjx.hhplayer.com/api.php;post;url=+var{url}"
     },
     {
       "name": "web",
-      "url": "https://pz.v88.qzz.io/?url=https://lovedan.net/api.php/provide/vod{url}"
+      "url": "https://zoe.im/tvbox/jar/js.jar?v=3d530a7d;md5;dbc93cb9a14cff520dc4f26e6eddb68c&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://cj.rycjapi.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://hhzyapi.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://api.apibdzy.com/api.php/provide/vod{url}"
+    },
+    {
+      "name": "web",
+      "url": "https://pz.168188.dpdns.org/?url=https://lovedan.net/api.php/provide/vod{url}"
+    },
+    {
+      "name": "M1907",
+      "url": "https://z1.m1907.top/?jx={url}"
+    },
+    {
+      "name": "4K解析",
+      "url": "http://112.74.124.75:8899/jiexi/api.php?url={url}"
+    },
+    {
+      "name": "1080解析1",
+      "url": "https://jxjson.icu/neibu.php?url={url}"
+    },
+    {
+      "name": "1080解析",
+      "url": "https://jf.lemiaoyun.cn/api/?key=86950663b3198d25885fdf61501a3366&url={url}"
+    },
+    {
+      "name": "牛牛",
+      "url": "https://jiexi.niuniuzy.org/m3u8/?url={url}"
+    },
+    {
+      "name": "解析2",
+      "url": "http://119.91.123.253:2345/Api/yun.php?url={url}"
+    },
+    {
+      "name": "西瓜1",
+      "url": "https://t1.qlplayer.cyou/player/analysis.php?v={url}"
+    },
+    {
+      "name": "西瓜2",
+      "url": "https://t1.qlplayer.cyou/player/?url={url}"
+    },
+    {
+      "name": "初恋1",
+      "url": "https://ys.zf520.cn/addons/dp/player/index.php?key=0&url={url}"
+    },
+    {
+      "name": "初恋2",
+      "url": "https://ys.zf520.cn/addons/dp/player/dp.php?key=0&from=&id=&api=&url={url}"
+    },
+    {
+      "name": "观音解析",
+      "url": "http://61.147.93.21:8090/index.php?url={url}"
+    },
+    {
+      "name": "茶杯解析",
+      "url": "http://110.42.2.247:880/analysis/json/?uid=2449&my=acfgikquvzFGJRW459&url={url}"
+    },
+    {
+      "name": "盖碗解析",
+      "url": "http://119.91.123.253:1234/Api/cs.php?url=2449&my=acfgikquvzFGJRW459&url={url}"
+    },
+    {
+      "name": "白茶嗅探",
+      "url": "https://jx.bozrc.com:4433/player/?url={url}"
+    },
+    {
+      "name": "青柑嗅探",
+      "url": "http://www.miaoys.cc/vip/?url={url}"
+    },
+    {
+      "name": "岩茶嗅探",
+      "url": "https://jx.ppjbk.cn/?url={url}"
+    },
+    {
+      "name": "红茶嗅探",
+      "url": "https://jx.4kdv.com/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://127.0.0.1:7891/parse/?thread=0&proxy=&url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://6181006.xyz/html/abou.html?url=&&{url}"
     },
     {
       "name": "神秘的哥哥们",
       "url": "http://api.888484.xyz/jiexi/米太硬.php?url={url}"
-    },
-    {
-      "name": "json一",
-      "url": "http://119.91.123.253:2345/Api/yun.php?url={url}"
     },
     {
       "name": "json四",
@@ -1513,10 +1593,6 @@
     {
       "name": "365",
       "url": "https://chaxun.truechat365.com/?url={url}"
-    },
-    {
-      "name": "parwix稳定",
-      "url": "https://jx.bozrc.com:4433/player/?url={url}"
     },
     {
       "name": "parwix1",
@@ -1544,11 +1620,15 @@
     },
     {
       "name": "web",
-      "url": "https://hhjx.hhplayer.com/api.php;post;url=+var{url}"
+      "url": "https://json2.hgyx.vip/home/api?type=ys&uid=2941923&key=efghjlsxABEFHIKMOZ&url={url}"
     },
     {
-      "name": "qiyi[官源]",
-      "url": "http://39.104.230.177:1122/lxjx/myyk.php?url={url}"
+      "name": "web",
+      "url": "https://jx.dmflv.cc/?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://dmjx.m3u8.tv/?url={url}"
     },
     {
       "name": "测试",
@@ -1563,10 +1643,6 @@
       "url": "https://jsap.attakids.com/?url={url}"
     },
     {
-      "name": "yangtu",
-      "url": "https://jx.yangtu.top/?url={url}"
-    },
-    {
       "name": "MW0",
       "url": "https://parse.mw0.cc/?url={url}"
     },
@@ -1575,16 +1651,8 @@
       "url": "https://www.ikdmjx.com/?url={url}"
     },
     {
-      "name": "web",
-      "url": "https://json2.hgyx.vip/home/api?type=ys&uid=2941923&key=efghjlsxABEFHIKMOZ&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://jx.dmflv.cc/?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://dmjx.m3u8.tv/?url={url}"
+      "name": "qiyi[官源]",
+      "url": "http://39.104.230.177:1122/lxjx/myyk.php?url={url}"
     },
     {
       "name": "公众号：六趣",
@@ -1601,6 +1669,14 @@
     {
       "name": "777",
       "url": "https://www.huaqi.live/?url={url}"
+    },
+    {
+      "name": "夏夜4k",
+      "url": "https://183933.xyz/xiaye.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "http://8.155.50.80/xiayexk.php?url={url}"
     },
     {
       "name": "web",
@@ -1620,15 +1696,11 @@
     },
     {
       "name": "web",
-      "url": "http://yunhai.qijiyun.vip/home/api?type=ys&uid=177259&key=dijnouxKNOQSTUWXY5&url={url}"
-    },
-    {
-      "name": "夏夜4k",
-      "url": "https://183933.xyz/xiaye.php?url={url}"
+      "url": "https://zy.qiaoji8.com/gouzi.php?url={url}"
     },
     {
       "name": "web",
-      "url": "http://8.155.50.80/xiayexk.php?url={url}"
+      "url": "http://yunhai.qijiyun.vip/home/api?type=ys&uid=177259&key=dijnouxKNOQSTUWXY5&url={url}"
     },
     {
       "name": "盘古",
@@ -1663,6 +1735,14 @@
       "url": "https://live.fanmingming.com/player/?vurl={url}"
     },
     {
+      "name": "机缘巧盒凯弟",
+      "url": "http://y1.ys.33love.cn:8665/lunxun/index.php?url={url}"
+    },
+    {
+      "name": "web",
+      "url": "https://maya.x3322.net/api/index?parsesId=5&parsesUrl={url}"
+    },
+    {
       "name": "3-麒麟",
       "url": "https://www.cygqw.com/jiexi/jiekou-2/?url={url}"
     },
@@ -1695,14 +1775,6 @@
       "url": "http://jx.dygfsdy.com/home/api?type=ys&uid=129415&key=acdmoruwxCDEKPZ679&url={url}"
     },
     {
-      "name": "机缘巧盒凯弟",
-      "url": "http://y1.ys.33love.cn:8665/lunxun/index.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://maya.x3322.net/api/index?parsesId=5&parsesUrl={url}"
-    },
-    {
       "name": "夜猫超解析",
       "url": "http://42.157.129.144:2323/CH/caihong_1993138546.php?url={url}"
     },
@@ -1733,10 +1805,6 @@
     {
       "name": "🐱3号",
       "url": "https://jiexi.555jiexi.net:555/player/?url={url}"
-    },
-    {
-      "name": "🐱21号",
-      "url": "https://jx.ppjbk.cn/?url={url}"
     },
     {
       "name": "🐱24号",
@@ -1827,8 +1895,12 @@
       "url": "https://parse.ikunfk.cc/parse/sign/8698eafb816d87f28262c8e280c71078?url={url}"
     },
     {
-      "name": "4K",
-      "url": "https://jx.4kdv.com/?url={url}"
+      "name": "web",
+      "url": "https://gitee.com/starlinkapi/pan/raw/master/jar/popup.jar?v=25&url={url}"
+    },
+    {
+      "name": "云解析",
+      "url": "https://yparse.jn1.cc/index.php?url={url}"
     },
     {
       "name": "web",
@@ -1868,10 +1940,6 @@
     },
     {
       "name": "web",
-      "url": "http://110.42.2.247:880/analysis/json/?uid=2449&my=acfgikquvzFGJRW459&url={url}"
-    },
-    {
-      "name": "web",
       "url": "http://jxxcc-cc.dianshia.top:8821/api/?key=UAOfSBFIaFI3IvLi8r&url={url}"
     },
     {
@@ -1889,10 +1957,6 @@
     {
       "name": "web",
       "url": "http://119.91.31.224:9004/changzhang.php?url={url}"
-    },
-    {
-      "name": "web",
-      "url": "http://121.62.61.51:6888/api/?key=qy9VEMeeqwl3nI4gvA&url={url}"
     },
     {
       "name": "web",
@@ -1929,14 +1993,6 @@
     {
       "name": "web",
       "url": "http://jx.lem.icu/api/?key=027181cefdc41cfdd2efa074f2fcf722&url={url}"
-    },
-    {
-      "name": "web",
-      "url": "https://gitee.com/starlinkapi/pan/raw/master/jar/popup.jar?v=25&url={url}"
-    },
-    {
-      "name": "云解析",
-      "url": "https://yparse.jn1.cc/index.php?url={url}"
     },
     {
       "name": "web",
