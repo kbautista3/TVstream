@@ -1,12 +1,12 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-25T00:22:59.319Z",
-  "sourceUpdatedAt": "2026-12-25T00:22:59.276Z",
+  "updatedAt": "2026-12-25T16:09:03.973Z",
+  "sourceUpdatedAt": "2026-12-25T16:09:03.927Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 14,
-  "fullCount": 3,
-  "partialCount": 11,
+  "fullCount": 2,
+  "partialCount": 12,
   "fullPlatformStandard": [
     "tencent",
     "iqiyi",
@@ -15,21 +15,6 @@
     "bilibili"
   ],
   "list": [
-    {
-      "name": "aibox解析",
-      "url": "https://aibox.eu.org/?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "youku",
-        "mgtv",
-        "bilibili"
-      ],
-      "fullPlatform": true,
-      "fromPrevious": true,
-      "priority": 1
-    },
     {
       "name": "77flv",
       "url": "https://jx.77flv.cc/?url=",
@@ -43,7 +28,7 @@
       ],
       "fullPlatform": true,
       "fromPrevious": true,
-      "priority": 2
+      "priority": 1
     },
     {
       "name": "aidouer",
@@ -58,6 +43,18 @@
       ],
       "fullPlatform": true,
       "fromPrevious": true,
+      "priority": 2
+    },
+    {
+      "name": "web",
+      "url": "https://aibox.eu.org/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "bilibili"
+      ],
+      "fullPlatform": false,
       "priority": 3
     },
     {
@@ -95,6 +92,7 @@
         "youku"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 6
     },
     {
@@ -141,6 +139,7 @@
         "youku"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 10
     },
     {
