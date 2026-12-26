@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-26T15:20:12.078Z",
-  "sourceUpdatedAt": "2026-12-26T15:20:12.022Z",
+  "updatedAt": "2026-12-26T23:49:48.225Z",
+  "sourceUpdatedAt": "2026-12-26T23:49:48.169Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 14,
@@ -55,6 +55,7 @@
         "bilibili"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 3
     },
     {
@@ -138,7 +139,6 @@
         "youku"
       ],
       "fullPlatform": false,
-      "fromPrevious": true,
       "priority": 10
     },
     {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T15:20:12.022Z",
+  "updatedAt": "2026-12-26T23:49:48.169Z",
   "samples": [
     {
       "platform": "tencent",
@@ -39,15 +39,15 @@
     }
   ],
   "coverage": {
-    "tencent": 4,
-    "iqiyi": 1,
+    "tencent": 3,
+    "iqiyi": 0,
     "youku": 4,
-    "mgtv": 1,
-    "bilibili": 1
+    "mgtv": 0,
+    "bilibili": 0
   },
-  "count": 6,
+  "count": 5,
   "fullCount": 0,
-  "wideCount": 1,
+  "wideCount": 0,
   "partialCount": 5,
   "fullPlatformStandard": [
     "tencent",
@@ -57,19 +57,6 @@
     "bilibili"
   ],
   "results": [
-    {
-      "name": "web",
-      "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
-      "verified": true,
-      "playsOn": [
-        "tencent",
-        "iqiyi",
-        "bilibili"
-      ],
-      "fullPlatform": false,
-      "platforms": 3
-    },
     {
       "name": "web",
       "type": "iframe",
@@ -98,11 +85,10 @@
       "url": "http://45.207.198.92:8899/?url={url}",
       "verified": true,
       "playsOn": [
-        "tencent",
-        "mgtv"
+        "tencent"
       ],
       "fullPlatform": false,
-      "platforms": 2
+      "platforms": 1
     },
     {
       "name": "web",
