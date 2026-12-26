@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-26T00:09:23.448Z",
-  "sourceUpdatedAt": "2026-12-26T00:09:23.398Z",
+  "updatedAt": "2026-12-26T15:20:12.078Z",
+  "sourceUpdatedAt": "2026-12-26T15:20:12.022Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 14,
@@ -47,6 +47,18 @@
     },
     {
       "name": "web",
+      "url": "https://aibox.eu.org/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "tencent",
+        "iqiyi",
+        "bilibili"
+      ],
+      "fullPlatform": false,
+      "priority": 3
+    },
+    {
+      "name": "web",
       "url": "https://jiexi.789jiexi.com/?url=",
       "type": "iframe",
       "playsOn": [
@@ -56,7 +68,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 3
+      "priority": 4
     },
     {
       "name": "77dpw",
@@ -69,7 +81,18 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 4
+      "priority": 5
+    },
+    {
+      "name": "嗷呜",
+      "url": "https://free.maccms.xyz?url=",
+      "type": "iframe",
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "fullPlatform": false,
+      "priority": 6
     },
     {
       "name": "web",
@@ -81,7 +104,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 5
+      "priority": 7
     },
     {
       "name": "web",
@@ -93,7 +116,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 6
+      "priority": 8
     },
     {
       "name": "pouyun",
@@ -105,26 +128,6 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 7
-    },
-    {
-      "name": "web",
-      "url": "https://aibox.eu.org/?url=",
-      "type": "iframe",
-      "playsOn": [
-        "iqiyi"
-      ],
-      "fullPlatform": false,
-      "priority": 8
-    },
-    {
-      "name": "嗷呜",
-      "url": "https://free.maccms.xyz?url=",
-      "type": "iframe",
-      "playsOn": [
-        "tencent"
-      ],
-      "fullPlatform": false,
       "priority": 9
     },
     {

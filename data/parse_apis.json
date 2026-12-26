@@ -8,10 +8,12 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "iqiyi"
+        "tencent",
+        "iqiyi",
+        "bilibili"
       ],
       "platforms": [],
-      "lastCheck": 1798243763397,
+      "lastCheck": 1798298412021,
       "priority": 1
     },
     {
@@ -25,7 +27,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798243763397,
+      "lastCheck": 1798298412021,
       "priority": 2
     },
     {
@@ -39,7 +41,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798243763397,
+      "lastCheck": 1798298412021,
       "priority": 3
     },
     {
@@ -50,10 +52,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent"
+        "tencent",
+        "mgtv"
       ],
       "platforms": [],
-      "lastCheck": 1798243763397,
+      "lastCheck": 1798298412021,
       "priority": 4
     },
     {
@@ -68,7 +71,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798243763397,
+      "lastCheck": 1798298412021,
       "priority": 5
     },
     {
@@ -79,10 +82,11 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent"
+        "tencent",
+        "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798243763397,
+      "lastCheck": 1798298412021,
       "priority": 6
     }
   ]
