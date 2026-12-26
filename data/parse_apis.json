@@ -8,12 +8,10 @@
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "tencent",
-        "iqiyi",
-        "bilibili"
+        "iqiyi"
       ],
       "platforms": [],
-      "lastCheck": 1798214943926,
+      "lastCheck": 1798243763397,
       "priority": 1
     },
     {
@@ -27,7 +25,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798214943926,
+      "lastCheck": 1798243763397,
       "priority": 2
     },
     {
@@ -41,7 +39,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798214943926,
+      "lastCheck": 1798243763397,
       "priority": 3
     },
     {
@@ -55,8 +53,37 @@
         "tencent"
       ],
       "platforms": [],
-      "lastCheck": 1798214943926,
+      "lastCheck": 1798243763397,
       "priority": 4
+    },
+    {
+      "id": "auto_iibfz5",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent",
+        "youku"
+      ],
+      "platforms": [],
+      "lastCheck": 1798243763397,
+      "priority": 5
+    },
+    {
+      "id": "auto_d3b82m",
+      "name": "嗷呜",
+      "type": "iframe",
+      "url": "https://free.maccms.xyz?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "tencent"
+      ],
+      "platforms": [],
+      "lastCheck": 1798243763397,
+      "priority": 6
     }
   ]
 }
