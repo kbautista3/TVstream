@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-30T01:36:22.302Z",
-  "sourceUpdatedAt": "2026-12-30T01:36:22.244Z",
+  "updatedAt": "2026-12-30T16:47:56.058Z",
+  "sourceUpdatedAt": "2026-12-30T16:47:56.013Z",
   "source": "github-actions",
   "generator": "TVStreamWeb/tools/publish-vipvideo.js",
   "count": 14,
@@ -59,19 +59,6 @@
       "priority": 3
     },
     {
-      "name": "web",
-      "url": "https://jiexi.789jiexi.com/?url=",
-      "type": "iframe",
-      "playsOn": [
-        "iqiyi",
-        "youku",
-        "mgtv"
-      ],
-      "fullPlatform": false,
-      "fromPrevious": true,
-      "priority": 4
-    },
-    {
       "name": "77dpw",
       "url": "https://www.77dpw.vip/88888888/jiexi.html?url=",
       "type": "iframe",
@@ -82,7 +69,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 5
+      "priority": 4
     },
     {
       "name": "嗷呜",
@@ -93,7 +80,7 @@
         "youku"
       ],
       "fullPlatform": false,
-      "priority": 6
+      "priority": 5
     },
     {
       "name": "web",
@@ -105,7 +92,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 7
+      "priority": 6
     },
     {
       "name": "web",
@@ -117,7 +104,7 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
-      "priority": 8
+      "priority": 7
     },
     {
       "name": "pouyun",
@@ -129,6 +116,16 @@
       ],
       "fullPlatform": false,
       "fromPrevious": true,
+      "priority": 8
+    },
+    {
+      "name": "web",
+      "url": "https://jiexi.789jiexi.com/?url=",
+      "type": "iframe",
+      "playsOn": [
+        "youku"
+      ],
+      "fullPlatform": false,
       "priority": 9
     },
     {
@@ -139,6 +136,7 @@
         "youku"
       ],
       "fullPlatform": false,
+      "fromPrevious": true,
       "priority": 10
     },
     {

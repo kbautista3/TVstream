@@ -1,20 +1,6 @@
 {
   "parseApis": [
     {
-      "id": "auto_67bjjt",
-      "name": "web",
-      "type": "iframe",
-      "url": "https://www.jiexila.com/?url={url}",
-      "enabled": true,
-      "verified": true,
-      "playsOn": [
-        "youku"
-      ],
-      "platforms": [],
-      "lastCheck": 1798594582244,
-      "priority": 1
-    },
-    {
       "id": "auto_a7oxhw",
       "name": "web",
       "type": "iframe",
@@ -25,8 +11,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798594582244,
-      "priority": 2
+      "lastCheck": 1798649276012,
+      "priority": 1
     },
     {
       "id": "auto_iibfz5",
@@ -40,8 +26,8 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798594582244,
-      "priority": 3
+      "lastCheck": 1798649276012,
+      "priority": 2
     },
     {
       "id": "auto_d3b82m",
@@ -55,7 +41,21 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798594582244,
+      "lastCheck": 1798649276012,
+      "priority": 3
+    },
+    {
+      "id": "auto_ino2zm",
+      "name": "web",
+      "type": "iframe",
+      "url": "https://aibox.eu.org/?url={url}",
+      "enabled": true,
+      "verified": true,
+      "playsOn": [
+        "bilibili"
+      ],
+      "platforms": [],
+      "lastCheck": 1798649276012,
       "priority": 4
     }
   ]

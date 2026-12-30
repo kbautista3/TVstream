@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "at": "2026-12-30T01:36:22.244Z",
-  "candidates": 486,
-  "prefilterPassed": 103,
+  "at": "2026-12-30T16:47:56.012Z",
+  "candidates": 503,
+  "prefilterPassed": 110,
   "tested": 80,
   "verifiedAll": 4,
   "full": 0,
@@ -52,8 +52,8 @@
   "coverage": {
     "tencent": 2,
     "iqiyi": 0,
-    "youku": 4,
+    "youku": 3,
     "mgtv": 0,
-    "bilibili": 0
+    "bilibili": 1
   }
 }
