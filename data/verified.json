@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T16:47:56.013Z",
+  "updatedAt": "2026-12-31T16:42:05.910Z",
   "samples": [
     {
       "platform": "tencent",
@@ -41,9 +41,9 @@
   "coverage": {
     "tencent": 2,
     "iqiyi": 0,
-    "youku": 3,
+    "youku": 4,
     "mgtv": 0,
-    "bilibili": 1
+    "bilibili": 0
   },
   "count": 4,
   "fullCount": 0,
@@ -95,10 +95,10 @@
     {
       "name": "web",
       "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
+      "url": "https://www.jiexila.com/?url={url}",
       "verified": true,
       "playsOn": [
-        "bilibili"
+        "youku"
       ],
       "fullPlatform": false,
       "platforms": 1

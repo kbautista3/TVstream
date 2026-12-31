@@ -11,7 +11,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798649276012,
+      "lastCheck": 1798735325910,
       "priority": 1
     },
     {
@@ -26,7 +26,7 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798649276012,
+      "lastCheck": 1798735325910,
       "priority": 2
     },
     {
@@ -41,21 +41,21 @@
         "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798649276012,
+      "lastCheck": 1798735325910,
       "priority": 3
     },
     {
-      "id": "auto_ino2zm",
+      "id": "auto_a10ksm",
       "name": "web",
       "type": "iframe",
-      "url": "https://aibox.eu.org/?url={url}",
+      "url": "https://www.jiexila.com/?url={url}",
       "enabled": true,
       "verified": true,
       "playsOn": [
-        "bilibili"
+        "youku"
       ],
       "platforms": [],
-      "lastCheck": 1798649276012,
+      "lastCheck": 1798735325910,
       "priority": 4
     }
   ]
