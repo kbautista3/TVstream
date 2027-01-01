@@ -1,9 +1,9 @@
 {
   "ok": false,
   "reason": "only 2 verified, required 3",
-  "at": "2027-01-01T01:37:55.492Z",
-  "candidates": 658,
-  "prefilterPassed": 145,
+  "at": "2027-01-01T17:04:28.271Z",
+  "candidates": 478,
+  "prefilterPassed": 130,
   "tested": 80,
   "verifiedAll": 2,
   "full": 0,
@@ -51,7 +51,7 @@
   ],
   "samplesPerPlatform": 2,
   "coverage": {
-    "tencent": 0,
+    "tencent": 2,
     "iqiyi": 0,
     "youku": 2,
     "mgtv": 0,
